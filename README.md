@@ -15,7 +15,7 @@ the `.gitignore` keeps audio, transcripts, summaries, and the built data out of 
 
 - `fetch_feed.py` - RSS feed to `data/episodes.json`
 - `transcribe.py` - download audio, transcribe with whisper.cpp, write `transcripts/*.txt`. Resumable.
-- `summarize.py` - optional per-episode recaps via AWS Bedrock. Resumable.
+- `summarize.py` - optional short per-episode recaps. Resumable.
 - `build_site.py` - turn transcripts and summaries into the site's data (metadata + a word index)
 - `search.py`, `trends.py` - command-line search and trend charts
 - `site/` - the web app: Search, Trends, and a Browse tab with a transcript reader
@@ -45,10 +45,10 @@ python -m http.server 8777 --bind 127.0.0.1 --directory site   # http://127.0.0.
 Transcription runs about as fast as 40x real time on Apple Silicon with the small English model,
 so an hour-long episode takes a minute or two. It's resumable: stop and rerun anytime.
 
-Recaps (optional, needs AWS Bedrock access):
+Recaps (optional, needs AWS credentials):
 
 ```bash
-export BEDROCK_MODEL_ID=us.anthropic.claude-sonnet-4-5-20250929-v1:0
+export RECAP_MODEL_ID=<your-model-id>
 export AWS_REGION=us-west-2
 python summarize.py
 ```

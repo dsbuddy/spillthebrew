@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Summarize each transcript with a model on Bedrock. Resumable.
-  python summarize.py            # summarize transcripts that don't have a summary yet
+"""Write a short recap for each transcript. Resumable.
+  python summarize.py            # recap transcripts that don't have one yet
   python summarize.py --limit 1
-Writes summaries/<base>.md. Model/region/profile come from env (see top of file).
+Writes summaries/<base>.md. Model id, region, and profile come from env (see top of file).
 """
 import json, pathlib, subprocess, argparse, tempfile, os
 
 ROOT = pathlib.Path(__file__).parent
 TDIR = ROOT / "transcripts"; SDIR = ROOT / "summaries"; SDIR.mkdir(exist_ok=True)
 # All configurable via env so the published code carries no personal/account specifics.
-MODEL = os.environ.get("BEDROCK_MODEL_ID", "us.anthropic.claude-sonnet-4-5-20250929-v1:0")
+MODEL = os.environ.get("RECAP_MODEL_ID", "")  # set this to the model id you want to use
 REGION = os.environ.get("AWS_REGION", "us-west-2")
 PROFILE = os.environ.get("AWS_PROFILE")  # use the caller's default AWS creds if unset
 
@@ -36,10 +36,12 @@ def summarize(base):
     finally:
         os.unlink(req)
     if r.returncode != 0:
-        print("  bedrock error:", r.stderr.strip()[-200:]); return None
+        print("  recap error:", r.stderr.strip()[-200:]); return None
     return r.stdout.strip()
 
 def main():
+    if not MODEL:
+        print("Set RECAP_MODEL_ID to the model id you want to use."); return
     ap = argparse.ArgumentParser(); ap.add_argument("--limit", type=int, default=0); a = ap.parse_args()
     bases = sorted(p.stem for p in TDIR.glob("*.txt"))
     todo = [b for b in bases if not (SDIR / f"{b}.md").exists()]

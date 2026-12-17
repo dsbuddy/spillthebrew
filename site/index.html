@@ -180,7 +180,7 @@
   .heat-legend .ramp { height:12px; width:120px; border-radius:7px; background:linear-gradient(90deg,#eef4fd,#1C7FF2); }
 
   /* connections network */
-  #net { width:100%; height:440px; display:block; background:#fff; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); margin-top:16px; cursor:grab; }
+  #net { width:100%; height:500px; display:block; background:#fff; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); margin-top:16px; cursor:grab; }
 
   /* topic tags on episode cards */
   .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:11px; }
@@ -255,7 +255,10 @@
   <section class="block" id="heatmap">
     <div class="eyebrow">When topics peaked</div>
     <h2 class="sec">Topic heatmap</h2>
-    <p class="sec-sub">Each row is a topic; darker cells are the months it got the most airtime. Click a topic to chart it.</p>
+    <p class="sec-sub">Each row is a topic; darker cells are the months it got the most airtime. Click a topic to search it.</p>
+    <div class="hint" id="heatSort" style="margin-bottom:14px">
+      <span class="pill on" data-hs="peak">Group by peak month</span><span class="pill" data-hs="total">Most mentions</span>
+    </div>
     <div class="heatwrap"><div class="heat" id="heat"></div></div>
   </section>
 
@@ -378,7 +381,7 @@ Promise.all([
   MONTHS = [...new Set(eps.map(e=>e.date.slice(0,7)))].sort();
   const words = eps.reduce((s,e)=>s+(e.words||0),0);
   countUp($("#t-eps"), eps.length, fmt);
-  $("#t-range").textContent = eps.length ? shortMo(eps[0].date.slice(0,7))+" – "+shortMo(eps[eps.length-1].date.slice(0,7)) : "-";
+  $("#t-range").textContent = eps.length ? shortMo(eps[0].date.slice(0,7))+" - "+shortMo(eps[eps.length-1].date.slice(0,7)) : "-";
   countUp($("#t-words"), words, v => v>=1e6 ? (v/1e6).toFixed(1)+"M" : fmt(v));
   countUp($("#t-terms"), Object.keys(idx).length, fmt);
   renderBoard(); renderCloud(); drawPulse(); renderHeatmap(); renderMovers(); renderRadar(); renderCompare("nvidia","tesla"); renderNetwork(); renderBrowse(""); drawTrend("openai, nvidia, tariffs");
@@ -470,9 +473,20 @@ function renderCloud() {
 }
 
 // ---- Topic heatmap ----
+let heatSort = "peak";
+document.querySelectorAll("#heatSort .pill").forEach(p => p.onclick = () => {
+  document.querySelectorAll("#heatSort .pill").forEach(x=>x.classList.toggle("on", x===p));
+  heatSort = p.dataset.hs; renderHeatmap();
+});
 function renderHeatmap() {
-  const box = $("#heat"); const list = topPhrases(14);
+  const box = $("#heat"); let list = topPhrases(14);
   if (!list.length || !MONTHS.length) { box.innerHTML = '<div class="empty" style="padding:16px">Not enough data yet.</div>'; return; }
+  if (heatSort === "peak") {
+    // order so topics that peaked in the same month sit together (reveals clusters)
+    const peakIdx = ph => { const s = phSeries(ph); let bi=0, bv=-1; MONTHS.forEach((m,i)=>{ if (s[m]>bv){ bv=s[m]; bi=i; } }); return bi; };
+    list = list.map(ph => ({ ph, pk:peakIdx(ph), t:phTotal(ph) }))
+               .sort((a,b)=> a.pk-b.pk || b.t-a.t).map(x=>x.ph);
+  }
   const cols = `158px repeat(${MONTHS.length},minmax(40px,1fr))`;
   let html = `<div class="hrow" style="grid-template-columns:${cols}"><div></div>${MONTHS.map(m=>`<div class="hhead">${shortMo(m)}</div>`).join("")}</div>`;
   list.forEach(ph => { const s = phSeries(ph); const rowMax = Math.max(1, ...MONTHS.map(m=>s[m]));
@@ -493,7 +507,7 @@ function renderHeatmap() {
 let netNodes=[], netEdges=[], netCanvas, netCtx, netHover=-1, netBound=false, netAnim=null, netDrag=-1, netMoved=false;
 function renderNetwork() {
   netCanvas = $("#net"); if (!netCanvas) return; netCtx = netCanvas.getContext("2d");
-  const names = topPhrases(22);
+  const names = topPhrases(18);
   if (names.length < 2) { netCtx.clearRect(0,0,netCanvas.width,netCanvas.height); return; }
   const epsets = names.map(ph => new Set(Object.keys(PH[ph]||{})));
   const tot = names.map(phTotal), tmax = Math.max(...tot);
@@ -501,7 +515,7 @@ function renderNetwork() {
   for (let i=0;i<names.length;i++) for (let j=i+1;j<names.length;j++) { let c=0; epsets[i].forEach(e=>{ if(epsets[j].has(e)) c++; }); if (c>=3) edges.push({a:i,b:j,w:c}); }
   edges.sort((x,y)=>y.w-x.w); edges = edges.slice(0,70);
   const wmax = Math.max(1, ...edges.map(e=>e.w)); edges.forEach(e=>e.nw=e.w/wmax);
-  const W = netCanvas.clientWidth||900, H = 440;
+  const W = netCanvas.clientWidth||900, H = 500;
   netNodes = names.map((ph,i)=>({ ph, r:8+22*Math.sqrt(tot[i]/tmax),
     x:W/2+Math.cos(i/names.length*6.283)*W*0.3+(Math.random()-.5)*40,
     y:H/2+Math.sin(i/names.length*6.283)*H*0.3+(Math.random()-.5)*40, vx:0, vy:0 }));
@@ -524,20 +538,22 @@ function renderNetwork() {
   }
   wakeNet();
 }
-function netStep(){ const W=netCanvas.clientWidth||900, H=440; let energy=0;
+function netStep(){ const W=netCanvas.clientWidth||900, H=500; let energy=0;
   for (let i=0;i<netNodes.length;i++){ const a=netNodes[i];
-    for (let j=i+1;j<netNodes.length;j++){ const b=netNodes[j]; let dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy||1,d=Math.sqrt(d2); const f=4200/d2,ux=dx/d,uy=dy/d; a.vx+=ux*f;a.vy+=uy*f;b.vx-=ux*f;b.vy-=uy*f; }
-    a.vx+=(W/2-a.x)*0.004; a.vy+=(H/2-a.y)*0.004; }
-  netEdges.forEach(e=>{ const a=netNodes[e.a],b=netNodes[e.b]; let dx=b.x-a.x,dy=b.y-a.y,d=Math.sqrt(dx*dx+dy*dy)||1; const rest=66+(1-e.nw)*120,f=(d-rest)*0.015,ux=dx/d,uy=dy/d; a.vx+=ux*f;a.vy+=uy*f;b.vx-=ux*f;b.vy-=uy*f; });
+    for (let j=i+1;j<netNodes.length;j++){ const b=netNodes[j]; let dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy||1,d=Math.sqrt(d2),ux=dx/d,uy=dy/d;
+      const f=9500/d2; a.vx+=ux*f;a.vy+=uy*f;b.vx-=ux*f;b.vy-=uy*f;
+      const minD=a.r+b.r+52; if (d<minD){ const push=(minD-d)*0.45; a.vx+=ux*push;a.vy+=uy*push;b.vx-=ux*push;b.vy-=uy*push; } }
+    a.vx+=(W/2-a.x)*0.0026; a.vy+=(H/2-a.y)*0.0026; }
+  netEdges.forEach(e=>{ const a=netNodes[e.a],b=netNodes[e.b]; let dx=b.x-a.x,dy=b.y-a.y,d=Math.sqrt(dx*dx+dy*dy)||1; const rest=96+(1-e.nw)*150,f=(d-rest)*0.012,ux=dx/d,uy=dy/d; a.vx+=ux*f;a.vy+=uy*f;b.vx-=ux*f;b.vy-=uy*f; });
   netNodes.forEach((n,i)=>{ if(i===netDrag){ n.vx=n.vy=0; return; } n.vx*=0.86; n.vy*=0.86;
-    n.vx=Math.max(-28,Math.min(28,n.vx)); n.vy=Math.max(-28,Math.min(28,n.vy));
+    n.vx=Math.max(-30,Math.min(30,n.vx)); n.vy=Math.max(-30,Math.min(30,n.vy));
     n.x+=n.vx; n.y+=n.vy; n.x=Math.max(n.r+4,Math.min(W-n.r-4,n.x)); n.y=Math.max(n.r+4,Math.min(H-n.r-4,n.y)); energy+=n.vx*n.vx+n.vy*n.vy; });
   return energy;
 }
 function netTick(){ const e=netStep(); drawNet(); if (e<0.06 && netDrag<0){ netAnim=null; return; } netAnim=requestAnimationFrame(netTick); }
 function wakeNet(){ if (!netAnim) netAnim=requestAnimationFrame(netTick); }
-function sizeNet(){ const dpr=window.devicePixelRatio||1, W=netCanvas.clientWidth||900, H=440; netCanvas.width=W*dpr; netCanvas.height=H*dpr; netCtx.setTransform(dpr,0,0,dpr,0,0); }
-function drawNet(){ if(!netCtx) return; const W=netCanvas.clientWidth||900, H=440; netCtx.clearRect(0,0,W,H);
+function sizeNet(){ const dpr=window.devicePixelRatio||1, W=netCanvas.clientWidth||900, H=500; netCanvas.width=W*dpr; netCanvas.height=H*dpr; netCtx.setTransform(dpr,0,0,dpr,0,0); }
+function drawNet(){ if(!netCtx) return; const W=netCanvas.clientWidth||900, H=500; netCtx.clearRect(0,0,W,H);
   netEdges.forEach(e=>{ const a=netNodes[e.a],b=netNodes[e.b],hot=netHover===e.a||netHover===e.b;
     netCtx.strokeStyle = hot?"rgba(221,116,0,.5)":`rgba(28,127,242,${(0.07+0.22*e.nw).toFixed(3)})`;
     netCtx.lineWidth=(0.5+2.6*e.nw)*(hot?1.7:1); netCtx.beginPath(); netCtx.moveTo(a.x,a.y); netCtx.lineTo(b.x,b.y); netCtx.stroke(); });
