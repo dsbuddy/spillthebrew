@@ -4,265 +4,353 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Spill the Brew - Morning Brew Daily transcripts</title>
+<title>Spill the Brew - Morning Brew Daily, fully searchable</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=Azeret+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 <style>
   :root {
-    --bg:#f4f5f1; --card:#fff; --ink:#191919; --muted:#666; --line:#e7e8e3;
-    --brew:#fdb714; --ink2:#141414; --accent:#257de0;
-    --shadow:0 1px 2px rgba(20,20,20,.04), 0 4px 16px rgba(20,20,20,.05);
-    --radius:14px;
+    /* Morning Brew exact tokens */
+    --bg:#FAF9F5; --panel:#FFFFFF; --card:#FFFFFF; --ink:#231F20; --muted:#5B6670; --faint:#8A9099;
+    --line:#E7E4DB; --line2:#EFEDE6; --brew:#FCBB00; --amber-d:#DD7400; --accent:#155DFC;
+    --emerald:#009767; --red:#E40014;
+    --shadow:0 1px 2px rgba(35,31,32,.04), 0 8px 24px rgba(35,31,32,.06);
+    --radius:16px;
+    --head:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"Inter",ui-sans-serif,-apple-system,BlinkMacSystemFont,sans-serif;
+    --mono:"Azeret Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   }
   * { box-sizing:border-box; }
-  html { -webkit-text-size-adjust:100%; }
-  body { margin:0; font:15px/1.6 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-         background:var(--bg); color:var(--ink); }
+  html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  body { margin:0; font:16px/1.65 var(--sans); background:var(--bg); color:var(--ink); }
+  .wrap { max-width:1080px; margin:0 auto; padding-left:20px; padding-right:20px; }
+  .eyebrow { font:600 11.5px/1 var(--mono); letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+  h2.sec { font:700 27px/1.1 var(--head); letter-spacing:-.01em; margin:10px 0 2px; }
+  .sec-sub { color:var(--muted); font-size:14.5px; margin:0 0 18px; }
+  section.block { padding:40px 0; border-top:1px solid var(--line); }
+  section.block:first-of-type { border-top:none; }
+
+  /* masthead */
+  .masthead { background:var(--ink); color:#fff; }
+  .masthead .bar { display:flex; align-items:center; gap:13px; padding:15px 0; }
+  .logo { width:42px; height:42px; border-radius:11px; background:var(--brew); color:var(--ink);
+          display:grid; place-items:center; font-size:25px; flex:none; }
+  .mark { font:900 21px/1 var(--head); letter-spacing:-.01em; }
+  .mark b { color:var(--brew); }
+  .mark .k { display:block; font:600 10.5px/1 var(--mono); letter-spacing:.15em; text-transform:uppercase; color:#9a9a9a; margin-top:5px; }
 
   /* hero */
-  header { background:var(--ink2); color:#fff; padding:34px 20px 26px; }
-  .wrap { max-width:1040px; margin:0 auto; }
-  .brand { display:flex; align-items:center; gap:12px; }
-  .logo { width:40px; height:40px; border-radius:11px; background:var(--brew); color:var(--ink2);
-          display:grid; place-items:center; font-size:24px; flex:none; box-shadow:0 0 0 4px rgba(253,183,20,.18); }
-  header h1 { margin:0; font-size:27px; letter-spacing:-.02em; font-weight:800; }
-  header h1 b { color:var(--brew); }
-  header .sub { color:#b9bdc2; font-size:14px; margin-top:4px; }
-  .tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:22px; }
-  .tile { background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.09); border-radius:12px; padding:12px 14px; }
-  .tile .n { font-size:21px; font-weight:800; letter-spacing:-.02em; }
-  .tile .l { color:#9aa0a6; font-size:12px; text-transform:uppercase; letter-spacing:.06em; margin-top:2px; }
-  @media (max-width:680px){ .tiles{ grid-template-columns:repeat(2,1fr);} header h1{font-size:23px;} }
+  .hero { background:var(--brew); color:var(--ink); border-bottom:3px solid var(--ink); }
+  .hero .inner { padding:44px 0 40px; }
+  .hero h1 { margin:0; font:900 46px/1.0 var(--head); letter-spacing:-.025em; max-width:15ch; }
+  .hero p { margin:16px 0 0; font-size:17.5px; font-weight:500; max-width:54ch; }
+  @media (max-width:640px){ .hero h1{ font-size:32px; } }
 
-  /* nav */
-  nav { position:sticky; top:0; z-index:5; background:var(--ink2); padding:0 20px; box-shadow:0 1px 0 rgba(255,255,255,.07); }
-  nav .wrap { display:flex; gap:6px; }
-  nav button { font:inherit; font-size:14px; font-weight:600; color:#b9bdc2; background:none; border:none;
-               padding:13px 4px; margin-right:18px; cursor:pointer; border-bottom:3px solid transparent; transition:color .12s; }
-  nav button:hover { color:#fff; }
-  nav button.on { color:#fff; border-color:var(--brew); }
+  .tiles { display:grid; grid-template-columns:repeat(4,1fr); border-top:3px solid var(--ink); }
+  .tile { padding:18px 20px; border-right:1px solid var(--line); background:#fff; }
+  .tile:last-child { border-right:none; }
+  .tile .n { font:800 26px/1 var(--head); letter-spacing:-.02em; }
+  .tile .l { font:600 11px/1 var(--mono); letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-top:7px; }
+  @media (max-width:640px){ .tiles{ grid-template-columns:repeat(2,1fr);} .tile:nth-child(2){border-right:none;} .tile:nth-child(-n+2){border-bottom:1px solid var(--line);} }
 
-  main { max-width:1040px; margin:0 auto; padding:24px 20px 72px; }
-  .panel { display:none; } .panel.on { display:block; animation:fade .18s ease; }
-  @keyframes fade { from{opacity:0; transform:translateY(4px);} to{opacity:1;transform:none;} }
+  /* section nav */
+  nav { position:sticky; top:0; z-index:20; background:rgba(250,249,245,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+  nav .bar { display:flex; gap:0; overflow-x:auto; }
+  nav a { font:700 14px/1 var(--sans); color:var(--muted); text-decoration:none; padding:15px 0; margin-right:26px;
+          border-bottom:3px solid transparent; white-space:nowrap; transition:color .12s; }
+  nav a:hover { color:var(--ink); }
+  nav a.on { color:var(--ink); border-color:var(--ink); }
 
-  input, textarea { font:inherit; color:var(--ink); }
-  .q { width:100%; padding:13px 15px; border:1px solid var(--line); border-radius:12px; background:#fff;
-       box-shadow:var(--shadow); outline:none; transition:border-color .12s, box-shadow .12s; }
-  .q:focus { border-color:var(--brew); box-shadow:0 0 0 3px rgba(253,183,20,.25); }
-  .q::placeholder { color:#9aa0a6; }
+  input { font:inherit; color:var(--ink); }
+  .q { width:100%; padding:15px 17px; border:2px solid var(--ink); border-radius:13px; background:#fff; font-weight:500; outline:none; transition:box-shadow .12s; }
+  .q:focus { box-shadow:0 0 0 4px rgba(252,187,0,.55); }
+  .q::placeholder { color:var(--faint); font-weight:400; }
+  .hint { color:var(--muted); font-size:13.5px; margin:13px 2px 2px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-weight:500; }
+  .chip { display:inline-flex; align-items:center; background:#fff; border:1.5px solid var(--line); border-radius:999px;
+          padding:6px 14px; font:600 13.5px/1 var(--sans); cursor:pointer; color:var(--ink); transition:.12s; }
+  .chip:hover { border-color:var(--ink); background:var(--brew); }
 
-  .hint { color:var(--muted); font-size:13px; margin:10px 2px 2px; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
-  .chip { display:inline-flex; align-items:center; background:#fff; border:1px solid var(--line); border-radius:999px;
-          padding:5px 12px; font-size:13px; font-weight:500; cursor:pointer; color:var(--ink); transition:.12s; }
-  .chip:hover { border-color:var(--brew); background:#fffdf4; }
+  /* big board */
+  .board { display:grid; gap:11px; }
+  .bar-row { display:grid; grid-template-columns:140px 1fr 56px; align-items:center; gap:14px; cursor:pointer; }
+  .bar-row .term { font:700 14.5px/1.2 var(--sans); text-align:right; }
+  .bar-track { background:var(--line2); border-radius:7px; height:22px; overflow:hidden; }
+  .bar-fill { height:100%; border-radius:7px; background:var(--accent); transition:width .5s cubic-bezier(.2,.7,.2,1); }
+  .bar-row .val { font:700 14px/1 var(--mono); color:var(--muted); text-align:left; }
+  .bar-row:hover .term { text-decoration:underline; }
+  @media (max-width:560px){ .bar-row{ grid-template-columns:92px 1fr 44px; gap:9px; } }
 
-  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px;
-          margin:12px 0; box-shadow:var(--shadow); transition:transform .1s, box-shadow .1s, border-color .1s; }
+  .movers { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; }
+  .mover { background:#fff; border:1px solid var(--line); border-radius:13px; padding:14px 15px; box-shadow:var(--shadow); cursor:pointer; }
+  .mover .m-term { font:700 16px/1.1 var(--sans); }
+  .mover .m-delta { font:700 13px/1 var(--mono); margin-top:7px; }
+  .mover .up { color:var(--emerald); } .mover .down { color:var(--red); }
+  .mover .m-sub { color:var(--muted); font-size:12px; margin-top:3px; }
+
+  .chart-card { background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:20px; margin-top:16px; box-shadow:var(--shadow); }
+
+  /* cards / results */
+  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:17px 19px; margin:13px 0; box-shadow:var(--shadow); transition:transform .1s, box-shadow .1s, border-color .1s; }
   .card.click { cursor:pointer; }
-  .card.click:hover { transform:translateY(-1px); border-color:#d9dad4; box-shadow:0 2px 6px rgba(20,20,20,.06),0 10px 26px rgba(20,20,20,.07); }
-  .ep-title { font-weight:700; font-size:16px; letter-spacing:-.01em; }
-  .date { color:var(--muted); font-size:13px; margin-top:3px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
-  .badge { background:#fffaf0; color:#9a6a00; border:1px solid #f4e3bd; border-radius:999px; padding:1px 9px; font-size:12px; font-weight:600; }
-  .snip { color:#333; font-size:14px; margin-top:8px; }
-  mark { background:var(--brew); color:var(--ink2); padding:0 3px; border-radius:3px; font-weight:600; }
-  .muted { color:var(--muted); }
-  .count { color:var(--muted); font-size:13px; margin:4px 2px 2px; }
+  .card.click:hover { transform:translateY(-2px); border-color:var(--ink); box-shadow:0 2px 6px rgba(35,31,32,.07),0 16px 32px rgba(35,31,32,.1); }
+  .ep-title { font:700 18px/1.3 var(--head); letter-spacing:-.01em; }
+  .date { color:var(--muted); font:600 11px/1.4 var(--mono); letter-spacing:.06em; text-transform:uppercase; margin-top:6px; display:flex; gap:9px; align-items:center; flex-wrap:wrap; }
+  .badge { background:var(--brew); color:var(--ink); border-radius:999px; padding:2px 10px; font:700 11px/1.5 var(--mono); }
+  .snip { color:#333; font-size:15px; margin-top:9px; }
+  mark { background:var(--brew); color:var(--ink); padding:0 3px; border-radius:3px; font-weight:700; }
+  .muted { color:var(--muted); } .count { color:var(--muted); font-size:13.5px; margin:2px 2px 8px; font-weight:600; }
+  button.go { background:var(--ink); color:var(--brew); border:none; border-radius:13px; padding:15px 24px; font:800 16px/1 var(--sans); cursor:pointer; transition:.12s; white-space:nowrap; }
+  button.go:hover { background:#000; }
+  .row { display:flex; gap:11px; flex-wrap:wrap; align-items:center; }
+  .empty { text-align:center; color:var(--muted); padding:48px 20px; font-weight:500; }
+  .empty .big { font-size:44px; margin-bottom:6px; }
+  .more { display:block; width:100%; margin-top:8px; padding:13px; background:#fff; border:1.5px solid var(--line); border-radius:12px; font:700 14px/1 var(--sans); color:var(--ink); cursor:pointer; }
+  .more:hover { border-color:var(--ink); }
 
-  button.go { background:var(--brew); color:var(--ink2); border:none; border-radius:11px; padding:12px 18px;
-              font-weight:700; cursor:pointer; box-shadow:var(--shadow); transition:.12s; }
-  button.go:hover { filter:brightness(.96); }
-  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  /* modal reader */
+  .ov { position:fixed; inset:0; background:rgba(35,31,32,.55); display:none; align-items:flex-start; justify-content:center; z-index:50; padding:40px 16px; overflow:auto; }
+  .ov.on { display:flex; }
+  .modal { background:#fff; border-radius:18px; max-width:760px; width:100%; padding:24px 26px 28px; box-shadow:0 20px 60px rgba(0,0,0,.3); }
+  .modal .x { float:right; border:none; background:var(--line2); border-radius:9px; width:34px; height:34px; font-size:18px; cursor:pointer; color:var(--ink); }
+  .modal .x:hover { background:var(--brew); }
+  #reader { white-space:pre-wrap; font-size:15px; line-height:1.85; max-height:60vh; overflow:auto; border-top:1px solid var(--line); margin-top:14px; padding-top:16px; color:#222; }
 
-  .chart-card { background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:18px; margin-top:16px; box-shadow:var(--shadow); }
-
-  .reader-top { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
-  .back { background:#fff; border:1px solid var(--line); border-radius:10px; padding:8px 13px; font:inherit; font-weight:600;
-          cursor:pointer; color:var(--ink); }
-  .back:hover { border-color:var(--brew); }
-  #reader { white-space:pre-wrap; font-size:14.5px; line-height:1.75; max-height:62vh; overflow:auto;
-            border-top:1px solid var(--line); margin-top:12px; padding-top:14px; color:#222; }
-  .empty { text-align:center; color:var(--muted); padding:48px 20px; }
-  .empty .big { font-size:40px; }
   a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
-  footer { max-width:1040px; margin:0 auto; padding:0 20px 56px; color:var(--muted); font-size:12.5px; }
-  footer .line { border-top:1px solid var(--line); padding-top:16px; }
+  footer { padding:34px 0 56px; color:var(--muted); font-size:13px; }
+  footer .line { border-top:3px solid var(--ink); padding-top:16px; max-width:70ch; }
 </style>
 </head>
-<body data-palette="#257de0,#f47230,#00b894,#f2a600,#ee7fac,#008a17">
-<header>
-  <div class="wrap">
-    <div class="brand">
-      <div class="logo">&#9749;</div>
-      <div>
-        <h1><b>Spill</b> the Brew</h1>
-        <div class="sub">Search, trends, and recaps across every Morning Brew Daily episode</div>
-      </div>
-    </div>
-    <div class="tiles">
-      <div class="tile"><div class="n" id="t-eps">-</div><div class="l">Episodes</div></div>
-      <div class="tile"><div class="n" id="t-range">-</div><div class="l">Covering</div></div>
-      <div class="tile"><div class="n" id="t-words">-</div><div class="l">Words</div></div>
-      <div class="tile"><div class="n" id="t-terms">-</div><div class="l">Indexed terms</div></div>
-    </div>
-  </div>
-</header>
-<nav>
-  <div class="wrap">
-    <button data-tab="search" class="on">Search</button>
-    <button data-tab="trends">Trends</button>
-    <button data-tab="browse">Browse</button>
-  </div>
-</nav>
-<main>
-  <section class="panel on" id="search">
-    <input class="q" id="sq" placeholder="Search every episode  (e.g. nvidia, interest rates, tariffs)">
-    <div class="hint">Try: <span class="chip" data-s="nvidia">nvidia</span><span class="chip" data-s="openai">openai</span><span class="chip" data-s="tariffs">tariffs</span><span class="chip" data-s="recession">recession</span></div>
-    <div id="sresults"><div class="empty"><div class="big">&#128269;</div>Search a company, person, or topic to see every episode that mentions it.</div></div>
+<body data-palette="#155dfc,#dd7400,#009767,#e40014,#6a4ce2,#ee7fac">
+
+<div class="masthead"><div class="wrap"><div class="bar">
+  <div class="logo">&#9749;</div>
+  <div class="mark"><b>Spill</b> the Brew<span class="k">Morning Brew Daily, decoded</span></div>
+</div></div></div>
+
+<section class="hero"><div class="wrap"><div class="inner">
+  <h1>Every episode. Every mention. One search bar.</h1>
+  <p>Become smarter in way less than 5 minutes. We transcribed the entire Morning Brew Daily back catalogue so you can search it, track what they talk about, and skim the recaps.</p>
+</div></div></section>
+
+<div class="wrap"><div class="tiles">
+  <div class="tile"><div class="n" id="t-eps">-</div><div class="l">Episodes</div></div>
+  <div class="tile"><div class="n" id="t-range">-</div><div class="l">Covering</div></div>
+  <div class="tile"><div class="n" id="t-words">-</div><div class="l">Words brewed</div></div>
+  <div class="tile"><div class="n" id="t-terms">-</div><div class="l">Terms indexed</div></div>
+</div></div>
+
+<nav><div class="wrap"><div class="bar">
+  <a href="#board" class="on">Big board</a>
+  <a href="#movers">Trending</a>
+  <a href="#trends">Chart it</a>
+  <a href="#search">Search</a>
+  <a href="#episodes">Episodes</a>
+</div></div></nav>
+
+<main class="wrap">
+  <section class="block" id="board">
+    <div class="eyebrow">What the Brew talks about</div>
+    <h2 class="sec">The big board</h2>
+    <p class="sec-sub">Most-mentioned companies, people, and topics across every transcribed episode. Click any bar to read the context.</p>
+    <div class="board" id="boardList"><div class="empty">Crunching the numbers...</div></div>
   </section>
 
-  <section class="panel" id="trends">
-    <div class="row">
-      <input class="q" id="tq" style="flex:1;min-width:240px" placeholder="Terms to chart, comma-separated (e.g. openai, nvidia, tariffs)">
+  <section class="block" id="movers">
+    <div class="eyebrow">Heating up / cooling off</div>
+    <h2 class="sec">Trending this month</h2>
+    <p class="sec-sub">Biggest swings in mentions from the previous month.</p>
+    <div class="movers" id="moversList"></div>
+  </section>
+
+  <section class="block" id="trends">
+    <div class="eyebrow">Mentions over time</div>
+    <h2 class="sec">Chart any term</h2>
+    <p class="sec-sub">Compare how often topics come up, month by month.</p>
+    <div class="row" style="margin-top:4px">
+      <input class="q" id="tq" style="flex:1;min-width:240px" placeholder="Compare terms, comma-separated (e.g. openai, nvidia, tariffs)">
       <button class="go" id="tgo">Chart it</button>
     </div>
-    <div class="hint">Mentions per month. <span class="chip" data-t="openai, nvidia, google">big tech</span><span class="chip" data-t="tariffs, inflation, recession">macro</span><span class="chip" data-t="bitcoin, ethereum">crypto</span></div>
-    <div class="chart-card"><canvas id="chart" height="120"></canvas></div>
+    <div class="hint"><span class="chip" data-t="openai, nvidia, google">big tech</span><span class="chip" data-t="tariffs, inflation, recession">macro</span><span class="chip" data-t="bitcoin, ethereum">crypto</span></div>
+    <div class="chart-card"><canvas id="chart" height="118"></canvas></div>
   </section>
 
-  <section class="panel" id="browse">
-    <input class="q" id="bq" placeholder="Filter episodes by title...">
+  <section class="block" id="search">
+    <div class="eyebrow">Full-text search</div>
+    <h2 class="sec">Find it in the archive</h2>
+    <p class="sec-sub">Search a company, person, ticker, or buzzword and jump straight to where it comes up.</p>
+    <input class="q" id="sq" placeholder="Search every episode...">
+    <div class="hint">Popular pours: <span class="chip" data-s="nvidia">nvidia</span><span class="chip" data-s="openai">openai</span><span class="chip" data-s="tariffs">tariffs</span><span class="chip" data-s="recession">recession</span></div>
+    <div id="sresults"></div>
+  </section>
+
+  <section class="block" id="episodes">
+    <div class="eyebrow">The whole catalogue</div>
+    <h2 class="sec">Every episode</h2>
+    <p class="sec-sub">Newest first. Click to read the full transcript.</p>
+    <input class="q" id="bq" placeholder="Find an episode by title...">
     <div id="blist"></div>
   </section>
 </main>
-<footer><div class="wrap"><div class="line">An independent full-text explorer for the Morning Brew Daily podcast. Transcripts are generated from public episode audio and belong to their creators.</div></div></footer>
+
+<footer><div class="wrap"><div class="line">An independent, fan-made search tool for the Morning Brew Daily podcast. Not affiliated with Morning Brew. Transcripts are generated from public episode audio and belong to their creators.</div></div></footer>
+
+<div class="ov" id="ov"><div class="modal">
+  <button class="x" onclick="closeReader()">&times;</button>
+  <div id="modalBody"></div>
+</div></div>
 
 <script>
-let EP = [], IDX = {};
+let EP = [], IDX = {}, MONTHS = [];
 const $ = s => document.querySelector(s);
 const esc = s => s.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 const fmt = n => n.toLocaleString();
-const shortDate = d => { const [y,m]=d.split("-"); return ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m-1]+" "+y.slice(2); };
+const MON = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+const bigDate = d => { const [y,m,day] = d.split("-"); return MON[+m-1]+" "+(+day)+", "+y; };
+const shortMo = ym => { const [y,m] = ym.split("-"); return MON[+m-1]+" '"+y.slice(2); };
+const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+
+// curated single-token watchlist (index keys are single tokens)
+const WATCH = ["nvidia","openai","apple","google","amazon","microsoft","meta","tesla","spacex","disney","netflix","starbucks",
+  "tariffs","inflation","recession","fed","earnings","layoffs","jobs","oil","housing","bitcoin","ethereum","crypto"];
+
+const seriesFor = term => { const per = Object.fromEntries(MONTHS.map(m=>[m,0])); const post = IDX[term.toLowerCase()]||{};
+  for (const [i,c] of Object.entries(post)) { const m = EP[i].date.slice(0,7); if (m in per) per[m]+=c; } return per; };
+const totalFor = term => Object.values(IDX[term.toLowerCase()]||{}).reduce((a,b)=>a+b,0);
 
 Promise.all([
   fetch("data/episodes.json").then(r=>r.json()),
   fetch("data/index.json").then(r=>r.json()),
 ]).then(([eps, idx]) => {
   EP = eps; IDX = idx;
+  MONTHS = [...new Set(eps.map(e=>e.date.slice(0,7)))].sort();
   const words = eps.reduce((s,e)=>s+(e.words||0),0);
   $("#t-eps").textContent = fmt(eps.length);
-  $("#t-range").textContent = eps.length ? shortDate(eps[0].date)+" – "+shortDate(eps[eps.length-1].date) : "-";
+  $("#t-range").textContent = eps.length ? shortMo(eps[0].date.slice(0,7))+" – "+shortMo(eps[eps.length-1].date.slice(0,7)) : "-";
   $("#t-words").textContent = words>=1e6 ? (words/1e6).toFixed(1)+"M" : fmt(words);
   $("#t-terms").textContent = fmt(Object.keys(idx).length);
-  renderBrowse("");
-}).catch(() => {
-  document.querySelector("main").innerHTML = '<div class="empty"><div class="big">&#9888;</div>Could not load data. Build the site and serve it over http.</div>';
-});
+  renderBoard(); renderMovers(); renderBrowse(""); drawTrend("openai, nvidia, tariffs");
+}).catch(() => { $("#board").innerHTML = '<div class="empty"><div class="big">&#9888;</div>Could not load data. Build the site and serve it over http.</div>'; });
 
-// tabs
-document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
-  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on", x===b));
-  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on", p.id===b.dataset.tab));
-});
+// section scrollspy
+const navLinks = [...document.querySelectorAll("nav a")];
+const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) {
+  navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href")==="#"+e.target.id)); } }),
+  { rootMargin:"-45% 0px -50% 0px" });
+document.querySelectorAll("section.block").forEach(s => spy.observe(s));
+
+// ---- Big board ----
+function renderBoard() {
+  const ranked = WATCH.map(t=>({t, n:totalFor(t)})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n).slice(0,12);
+  const box = $("#boardList");
+  if (!ranked.length) { box.innerHTML = '<div class="empty">No mentions indexed yet.</div>'; return; }
+  const max = ranked[0].n;
+  box.innerHTML = "";
+  ranked.forEach(({t,n}) => {
+    const row = document.createElement("div"); row.className = "bar-row";
+    row.innerHTML = `<div class="term">${t}</div><div class="bar-track"><div class="bar-fill" style="width:0"></div></div><div class="val">${fmt(n)}</div>`;
+    row.onclick = () => runSearch(t);
+    box.appendChild(row);
+    requestAnimationFrame(()=> row.querySelector(".bar-fill").style.width = Math.max(4, n/max*100)+"%");
+  });
+}
+
+// ---- Movers ----
+function renderMovers() {
+  const box = $("#moversList");
+  if (MONTHS.length < 2) { box.innerHTML = '<div class="empty" style="padding:20px">Need a couple of months of episodes before trends show up. Check back soon.</div>'; return; }
+  const last = MONTHS[MONTHS.length-1], prev = MONTHS[MONTHS.length-2];
+  const rows = WATCH.map(t => { const s = seriesFor(t); return { t, now:s[last]||0, was:s[prev]||0, d:(s[last]||0)-(s[prev]||0) }; })
+    .filter(r => r.now+r.was > 0).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).slice(0,8);
+  if (!rows.length) { box.innerHTML = '<div class="empty" style="padding:20px">No movement to report yet.</div>'; return; }
+  box.innerHTML = "";
+  rows.forEach(r => {
+    const up = r.d >= 0;
+    const el = document.createElement("div"); el.className = "mover";
+    el.innerHTML = `<div class="m-term">${r.t}</div><div class="m-delta ${up?"up":"down"}">${up?"&#9650; +":"&#9660; "}${r.d}</div><div class="m-sub">${r.was} &rarr; ${r.now} in ${shortMo(last)}</div>`;
+    el.onclick = () => drawTrend(r.t);
+    box.appendChild(el);
+  });
+}
+
+// ---- Trends ----
+let chart; const PAL = document.body.dataset.palette.split(",");
+$("#tgo").onclick = () => drawTrend($("#tq").value);
+$("#tq").addEventListener("keydown", e => { if (e.key==="Enter") drawTrend(e.target.value); });
+document.querySelectorAll("[data-t]").forEach(c => c.onclick = () => drawTrend(c.dataset.t));
+function drawTrend(raw) {
+  const terms = raw.split(",").map(s=>s.trim().toLowerCase()).filter(Boolean);
+  if (!terms.length) return;
+  $("#tq").value = terms.join(", ");
+  const sets = terms.map((t,k) => { const per = seriesFor(t);
+    return { label:t, data: MONTHS.map(m=>per[m]), borderColor:PAL[k%PAL.length], backgroundColor:PAL[k%PAL.length], tension:.3, borderWidth:2, pointRadius:2.5, pointHoverRadius:5 }; });
+  if (chart) chart.destroy();
+  chart = new Chart($("#chart"), { type:"line",
+    data:{ labels:MONTHS.map(shortMo), datasets:sets },
+    options:{ responsive:true, maintainAspectRatio:true, interaction:{ mode:"index", intersect:false },
+      plugins:{ legend:{ position:"top", align:"start", labels:{ boxWidth:10, boxHeight:10, usePointStyle:true, font:{family:"Inter",size:13,weight:"600"} } },
+        tooltip:{ backgroundColor:"#231F20", padding:11, cornerRadius:9, titleFont:{family:"Inter",size:12}, bodyFont:{family:"Inter",size:13} } },
+      scales:{ x:{ grid:{ display:false }, ticks:{ color:"#5B6670", maxRotation:0, autoSkipPadding:16, font:{family:"Azeret Mono",size:11} } },
+        y:{ beginAtZero:true, grid:{ color:"#EFEDE6" }, border:{ display:false }, ticks:{ color:"#5B6670", precision:0, font:{family:"Azeret Mono",size:11} }, title:{ display:true, text:"mentions", color:"#5B6670", font:{family:"Inter"} } } } });
+}
 
 // ---- Search ----
 let stimer;
 $("#sq").addEventListener("input", e => { clearTimeout(stimer); stimer = setTimeout(()=>doSearch(e.target.value), 180); });
-document.querySelectorAll("[data-s]").forEach(c => c.onclick = () => { $("#sq").value = c.dataset.s; doSearch(c.dataset.s); });
-
+document.querySelectorAll("[data-s]").forEach(c => c.onclick = () => runSearch(c.dataset.s));
+function runSearch(q) { $("#sq").value = q; doSearch(q); document.getElementById("search").scrollIntoView({behavior:"smooth"}); }
+function total(i,toks){ return toks.reduce((s,t)=> s + ((IDX[t]&&IDX[t][i])||0), 0); }
 function doSearch(q) {
   q = q.trim().toLowerCase(); const box = $("#sresults"); box.innerHTML = "";
-  if (q.length < 2) { box.innerHTML = '<div class="empty"><div class="big">&#128269;</div>Search a company, person, or topic to see every episode that mentions it.</div>'; return; }
+  if (q.length < 2) return;
   const toks = q.split(/\s+/);
   let cand = null;
-  for (const t of toks) {
-    const post = IDX[t]; if (!post) { cand = {}; break; }
-    const ids = new Set(Object.keys(post).map(Number));
-    cand = cand === null ? ids : new Set([...cand].filter(x=>ids.has(x)));
-  }
-  const ids = [...(cand||new Set())].sort((a,b)=> (score(b,toks)-score(a,toks)));
-  if (!ids.length) { box.innerHTML = `<div class="empty"><div class="big">&#129335;</div>No episodes mention &ldquo;${esc(q)}&rdquo; yet.</div>`; return; }
-  box.innerHTML = `<p class="count">${ids.length} episode${ids.length>1?"s":""} mention &ldquo;${esc(q)}&rdquo;. Click one to read it in context.</p>`;
-  ids.slice(0, 60).forEach(i => {
-    const ep = EP[i]; const card = document.createElement("div"); card.className = "card click";
-    card.innerHTML = `<div class="ep-title">${esc(ep.title)}</div><div class="date">${ep.date}<span class="badge">${total(i,toks)} mention${total(i,toks)>1?"s":""}</span></div><div class="snip muted">loading context...</div>`;
-    box.appendChild(card);
-    card.onclick = () => openReader(ep, q);
-    fetch(ep.txt).then(r=>r.text()).then(txt => {
-      const re = new RegExp("(.{0,70})(" + toks.map(escRe).join("|") + ")(.{0,70})", "i");
-      const m = txt.match(re);
-      const s = card.querySelector(".snip");
-      s.innerHTML = m ? "&hellip;" + esc(m[1]) + "<mark>" + esc(m[2]) + "</mark>" + esc(m[3]) + "&hellip;" : "(match in episode)";
-      s.classList.remove("muted");
-    });
+  for (const t of toks) { const post = IDX[t]; if (!post) { cand = new Set(); break; }
+    const ids = new Set(Object.keys(post).map(Number)); cand = cand===null ? ids : new Set([...cand].filter(x=>ids.has(x))); }
+  const ids = [...(cand||new Set())].sort((a,b)=> total(b,toks)-total(a,toks));
+  if (!ids.length) { box.innerHTML = `<div class="empty"><div class="big">&#129335;</div>Nobody's spilled about &ldquo;${esc(q)}&rdquo; yet.</div>`; return; }
+  box.innerHTML = `<p class="count">${ids.length} episode${ids.length>1?"s":""} mention &ldquo;${esc(q)}&rdquo; - tap one to read it in context.</p>`;
+  ids.slice(0,40).forEach(i => {
+    const ep = EP[i]; const n = total(i,toks); const card = document.createElement("div"); card.className = "card click";
+    card.innerHTML = `<div class="ep-title">${esc(ep.title)}</div><div class="date">${bigDate(ep.date)}<span class="badge">${n} mention${n>1?"s":""}</span></div><div class="snip muted">loading context...</div>`;
+    box.appendChild(card); card.onclick = () => openReader(ep, q);
+    fetch(ep.txt).then(r=>r.text()).then(txt => { const re = new RegExp("(.{0,70})(" + toks.map(escRe).join("|") + ")(.{0,70})", "i"); const m = txt.match(re);
+      const s = card.querySelector(".snip"); s.innerHTML = m ? "&hellip;" + esc(m[1]) + "<mark>" + esc(m[2]) + "</mark>" + esc(m[3]) + "&hellip;" : "(match in episode)"; s.classList.remove("muted"); });
   });
 }
-const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
-const total = (i,toks) => toks.reduce((s,t)=> s + ((IDX[t]&&IDX[t][i])||0), 0);
-const score = total;
 
-// ---- Trends ----
-let chart;
-const PAL = document.body.dataset.palette.split(",");
-$("#tgo").onclick = () => drawTrend($("#tq").value);
-$("#tq").addEventListener("keydown", e => { if (e.key==="Enter") drawTrend(e.target.value); });
-document.querySelectorAll("[data-t]").forEach(c => c.onclick = () => { $("#tq").value = c.dataset.t; drawTrend(c.dataset.t); });
-
-function drawTrend(raw) {
-  const terms = raw.split(",").map(s=>s.trim().toLowerCase()).filter(Boolean);
-  if (!terms.length) return;
-  const months = [...new Set(EP.map(e=>e.date.slice(0,7)))].sort();
-  const sets = terms.map((t,k) => {
-    const per = Object.fromEntries(months.map(m=>[m,0]));
-    const post = IDX[t] || {};
-    for (const [i,c] of Object.entries(post)) per[EP[i].date.slice(0,7)] += c;
-    return { label:t, data: months.map(m=>per[m]), borderColor:PAL[k%PAL.length], backgroundColor:PAL[k%PAL.length],
-             tension:.3, borderWidth:2, pointRadius:2.5, pointHoverRadius:5 };
-  });
-  if (chart) chart.destroy();
-  chart = new Chart($("#chart"), { type:"line",
-    data:{ labels:months.map(shortDate), datasets:sets },
-    options:{ responsive:true, maintainAspectRatio:true,
-      interaction:{ mode:"index", intersect:false },
-      plugins:{
-        legend:{ position:"top", align:"start", labels:{ boxWidth:10, boxHeight:10, usePointStyle:true, font:{size:13} } },
-        tooltip:{ backgroundColor:"#141414", padding:10, cornerRadius:8, titleFont:{size:12}, bodyFont:{size:13} } },
-      scales:{
-        x:{ grid:{ display:false }, ticks:{ color:"#666", maxRotation:0, autoSkipPadding:16 } },
-        y:{ beginAtZero:true, grid:{ color:"#eceee9" }, border:{ display:false }, ticks:{ color:"#666", precision:0 },
-            title:{ display:true, text:"mentions", color:"#666" } } } } });
-}
-
-// ---- Browse + reader ----
-let btimer;
-$("#bq").addEventListener("input", e => { clearTimeout(btimer); btimer=setTimeout(()=>renderBrowse(e.target.value), 150); });
+// ---- Episodes ----
+let btimer, bShown = 40;
+$("#bq").addEventListener("input", e => { clearTimeout(btimer); btimer=setTimeout(()=>{ bShown=40; renderBrowse(e.target.value); }, 150); });
 function renderBrowse(f) {
   f = (f||"").toLowerCase(); const box = $("#blist"); box.innerHTML = "";
   const list = EP.slice().reverse().filter(e=>!f||e.title.toLowerCase().includes(f));
   if (!list.length) { box.innerHTML = '<div class="empty">No episodes match that title.</div>'; return; }
-  list.slice(0,200).forEach(ep => {
+  list.slice(0,bShown).forEach(ep => {
     const card = document.createElement("div"); card.className="card click";
-    const sum = ep.summary ? esc(ep.summary.split("\n").filter(Boolean)[0]||"").slice(0,180) : "<span class='muted'>no recap yet</span>";
-    card.innerHTML = `<div class="ep-title">${esc(ep.title)}</div><div class="date">${ep.date}<span class="badge">${fmt(ep.words||0)} words</span></div><div class="snip">${sum}</div>`;
-    card.onclick = () => openReader(ep, "");
-    box.appendChild(card);
+    const sum = ep.summary ? esc(ep.summary.split("\n").filter(Boolean)[0]||"").slice(0,180) : "<span class='muted'>recap still brewing</span>";
+    card.innerHTML = `<div class="ep-title">${esc(ep.title)}</div><div class="date">${bigDate(ep.date)}<span class="badge">${fmt(ep.words||0)} words</span></div><div class="snip">${sum}</div>`;
+    card.onclick = () => openReader(ep, ""); box.appendChild(card);
   });
+  if (list.length > bShown) { const b = document.createElement("button"); b.className="more"; b.textContent = `Show more (${list.length-bShown} left)`;
+    b.onclick = () => { bShown += 40; renderBrowse(f); }; box.appendChild(b); }
 }
+
+// ---- Reader modal ----
 function openReader(ep, hl) {
-  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on", x.dataset.tab==="browse"));
-  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on", p.id==="browse"));
-  const box = $("#blist");
-  box.innerHTML = `<div class="reader-top"><button class="back" onclick="renderBrowse('')">&larr; All episodes</button></div>
-    <div class="card"><div class="ep-title">${esc(ep.title)}</div><div class="date">${ep.date}<span class="badge">${fmt(ep.words||0)} words</span></div>
+  $("#modalBody").innerHTML = `<div class="ep-title" style="font-size:22px">${esc(ep.title)}</div>
+    <div class="date">${bigDate(ep.date)}<span class="badge">${fmt(ep.words||0)} words</span></div>
     ${ep.summary ? "<div class='snip'>"+esc(ep.summary)+"</div>" : ""}
-    <div id="reader" class="muted">loading transcript...</div></div>`;
-  window.scrollTo({top:0});
-  fetch(ep.txt).then(r=>r.text()).then(txt => {
-    let html = esc(txt);
+    <div id="reader" class="muted">loading transcript...</div>`;
+  $("#ov").classList.add("on"); document.body.style.overflow="hidden";
+  fetch(ep.txt).then(r=>r.text()).then(txt => { let html = esc(txt);
     if (hl) hl.split(/\s+/).forEach(t => { if(t) html = html.replace(new RegExp("("+escRe(t)+")","ig"), "<mark>$1</mark>"); });
     const r = $("#reader"); r.classList.remove("muted"); r.innerHTML = html;
-    const m = r.querySelector("mark"); if (m) m.scrollIntoView({block:"center"});
-  });
+    const m = r.querySelector("mark"); if (m) m.scrollIntoView({block:"center"}); });
 }
+function closeReader() { $("#ov").classList.remove("on"); document.body.style.overflow=""; }
+$("#ov").addEventListener("click", e => { if (e.target.id==="ov") closeReader(); });
+document.addEventListener("keydown", e => { if (e.key==="Escape") closeReader(); });
 </script>
 </body>
 </html>
