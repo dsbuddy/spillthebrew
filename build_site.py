@@ -36,6 +36,30 @@ STOP = set("the a an and or but of to in on at for with is are was were be been 
            "number let's talk coming you've it'll we'll segment host "
            "raymond liu devin emery liberty mutual thinking few past wearing".split())
 
+# recurring ad-read sponsors, counted from raw text (brand tokens are STOP-listed out of
+# the phrase/word indexes, so they must be tallied separately). display name -> regexes.
+SPONSORS = {
+    "LinkedIn": [r"linkedin"],
+    "Altra": [r"\baltra\b", r"ultra running"],
+    "Liberty Mutual": [r"liberty mutual"],
+    "Mint Mobile": [r"mint mobile"],
+    "Shopify": [r"shopify"],
+    "HelloFresh": [r"hello ?fresh"],
+    "Squarespace": [r"squarespace"],
+    "NetSuite": [r"netsuite"],
+    "Robinhood": [r"robinhood"],
+    "Rocket Money": [r"rocket money"],
+    "Vanta": [r"\bvanta\b"],
+}
+SPONSOR_PATS = {n: [re.compile(p) for p in pats] for n, pats in SPONSORS.items()}
+
+# whisper mishears the Altra (shoe sponsor) brand as "ultra". fix it in shoe context only,
+# so genuine "ultra" (ultra-processed, ultra-rich) is left alone.
+def fix_phrase(ph):
+    if "running" in ph or "shoe" in ph or ph.endswith(" fit"):
+        ph = ph.replace("ultrarunning", "altra").replace("ultra", "altra")
+    return ph
+
 def tokens(text):
     for w in re.findall(r"[a-z][a-z'&-]{2,}", text.lower()):
         if w not in STOP:
@@ -55,8 +79,14 @@ def main():
     episodes = []
     index = collections.defaultdict(lambda: collections.defaultdict(int))
     phrase_idx = collections.defaultdict(lambda: collections.defaultdict(int))
+    sponsor_idx = collections.defaultdict(lambda: collections.defaultdict(int))
     for i, b in enumerate(bases):
         text = (TDIR / f"{b}.txt").read_text(errors="replace")
+        low = text.lower()
+        for name, pats in SPONSOR_PATS.items():
+            c = sum(len(p.findall(low)) for p in pats)
+            if c:
+                sponsor_idx[name][i] = c
         meta = {}
         if (TDIR / f"{b}.json").exists():
             meta = json.loads((TDIR / f"{b}.json").read_text())
@@ -87,6 +117,7 @@ def main():
     merged = collections.defaultdict(lambda: collections.defaultdict(int))
     surface = collections.defaultdict(lambda: collections.defaultdict(int))
     for ph, p in phrase_idx.items():
+        ph = fix_phrase(ph)
         k = canon(ph)
         for i, c in p.items():
             merged[k][i] += c
@@ -114,10 +145,24 @@ def main():
                 if (t.startswith(ph + " ") or t.endswith(" " + ph)) and tot[t] >= 0.6 * tot[ph]:
                     drop.add(ph); break
     cand = [x for x in cand if x[0] not in drop]
+    # drop the Altra shoe ad-read cluster (it lives in the Sponsors section instead)
+    cand = [x for x in cand if "altra" not in x[0]
+            and not (("shoe" in x[0]) and ("running" in x[0])) and x[0] != "pair ultra"]
+    # drop show-furniture and ad phrases that aren't real topics:
+    #   "associate producer(s)" is the sign-off; "toyotathon"/"toyota thon" is a Toyota ad event;
+    #   "(take a) quick break" is the ad-break transition
+    cand = [x for x in cand if "associate produc" not in x[0]
+            and "toyotathon" not in x[0] and not ("toyota" in x[0] and "thon" in x[0])
+            and "quick break" not in x[0]]
     cand.sort(key=lambda x: x[2], reverse=True)
     top = {ph: p for ph, p, t, e in cand[:300]}
     (SITE / "phrases.json").write_text(json.dumps(top, separators=(",", ":")))
+    # sponsors: ad-read brands, ordered by episode coverage then total reads
+    spon = {n: p for n, p in sponsor_idx.items() if sum(p.values()) >= 2}
+    spon = dict(sorted(spon.items(), key=lambda kv: (len(kv[1]), sum(kv[1].values())), reverse=True))
+    (SITE / "sponsors.json").write_text(json.dumps(spon, separators=(",", ":")))
     print(f"episodes: {len(episodes)} | tokens: {len(lean)} | phrases: {len(top)} | "
+          f"sponsors: {len(spon)} | "
           f"range: {episodes[0]['date'] if episodes else '-'} .. {episodes[-1]['date'] if episodes else '-'}")
 
 if __name__ == "__main__":

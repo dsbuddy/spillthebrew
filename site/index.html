@@ -65,8 +65,8 @@
 
   /* section nav */
   nav { position:sticky; top:0; z-index:20; background:rgba(250,249,245,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
-  nav .bar { display:flex; gap:0; overflow-x:auto; }
-  nav a { font:700 14px/1 var(--sans); color:var(--muted); text-decoration:none; padding:15px 0; margin-right:26px;
+  nav .bar { display:flex; flex-wrap:wrap; gap:0 22px; }
+  nav a { font:700 13.5px/1 var(--sans); color:var(--muted); text-decoration:none; padding:13px 0; margin-right:0;
           border-bottom:3px solid transparent; white-space:nowrap; transition:color .12s; }
   nav a:hover { color:var(--ink); }
   nav a.on { color:var(--ink); border-color:var(--blue); }
@@ -183,6 +183,60 @@
 
   /* connections network */
   #net { width:100%; height:500px; display:block; background:#fff; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); margin-top:16px; cursor:grab; }
+  .net-legend { display:flex; flex-wrap:wrap; gap:7px 16px; margin-top:12px; }
+  .net-legend .nl { display:inline-flex; align-items:center; gap:6px; font:600 11.5px/1 var(--mono); color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  .net-legend .nl i { width:11px; height:11px; border-radius:50%; display:inline-block; }
+
+  /* episode length stats */
+  .len-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:16px; }
+  .len-stats .ls { background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow); }
+  .len-stats .ls.click { cursor:pointer; }
+  .len-stats .ls.click:hover { border-color:var(--blue); }
+  .ls-l { font:600 10px/1 var(--mono); color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
+  .ls-n { font:800 26px/1 var(--head); letter-spacing:-.02em; margin:8px 0 6px; color:var(--blue-d); }
+  .ls-s { font:500 12px/1.4 var(--sans); color:var(--muted); overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+  @media (max-width:560px){ .len-stats{ grid-template-columns:1fr; } }
+
+  /* release calendar */
+  .cal { display:grid; grid-template-columns:repeat(auto-fill,minmax(196px,1fr)); gap:18px 22px; margin-top:16px; }
+  .cmon-l { font:700 11px/1 var(--mono); color:var(--ink); text-transform:uppercase; letter-spacing:.08em; margin-bottom:7px; }
+  .cdays { display:grid; grid-template-columns:repeat(7,1fr); gap:3px; }
+  .cwd { font:700 9px/1 var(--mono); color:var(--muted); text-align:center; padding-bottom:3px; }
+  .cday { aspect-ratio:1; border-radius:4px; display:flex; align-items:center; justify-content:center; font:600 10px/1 var(--mono); }
+  .cday.pad { background:transparent; }
+  .cday.off { background:var(--line2); color:#B9B4A7; }
+  .cday.on { cursor:pointer; }
+  .cday.on:hover { outline:2px solid var(--ink); outline-offset:1px; }
+
+  /* dropdowns */
+  select.sel { -webkit-appearance:none; appearance:none; cursor:pointer;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4l4 4 4-4' fill='none' stroke='%235B6670' stroke-width='1.6'/></svg>");
+    background-repeat:no-repeat; background-position:right 14px center; padding-right:34px; }
+
+  /* topic streaks */
+  .streaks { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px; margin-top:16px; }
+  .stk { background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; box-shadow:var(--shadow); cursor:pointer; }
+  .stk:hover { border-color:var(--blue); transform:translateY(-2px); }
+  .stk-t { font:700 15px/1.2 var(--sans); }
+  .stk-bar { height:7px; background:var(--line2); border-radius:5px; margin:10px 0 7px; overflow:hidden; }
+  .stk-bar span { display:block; height:100%; background:linear-gradient(90deg,var(--blue),var(--blue-d)); border-radius:5px; }
+  .stk-n { font:800 14px/1 var(--head); color:var(--blue-d); }
+  .stk-s { font:600 10.5px/1 var(--mono); color:var(--muted); text-transform:uppercase; letter-spacing:.05em; margin-top:5px; }
+  .stk-why { font:500 12px/1.35 var(--sans); color:var(--muted); margin-top:8px; padding-top:8px; border-top:1px solid var(--line2); }
+  .stk-why b { color:var(--ink); font-weight:700; }
+  .stk-whyk { display:block; font:700 9.5px/1 var(--mono); color:var(--blue-d); text-transform:uppercase; letter-spacing:.07em; margin-bottom:3px; }
+  .stk-steady { font-style:italic; }
+
+  /* sponsor radar */
+  .spon-tease { font:500 15px/1.5 var(--sans); color:var(--ink); background:var(--blue-l); border-radius:12px; padding:13px 16px; margin:16px 0 14px; }
+  .spon-row { display:grid; grid-template-columns:minmax(120px,1.1fr) 2fr minmax(120px,auto); align-items:center; gap:14px; padding:9px 2px; border-bottom:1px solid var(--line); cursor:pointer; }
+  .spon-row:last-child { border-bottom:none; }
+  .spon-row:hover .spon-nm { color:var(--blue-d); }
+  .spon-nm { font:700 15px/1.2 var(--sans); }
+  .spon-bar { height:12px; background:var(--line2); border-radius:7px; overflow:hidden; }
+  .spon-bar span { display:block; height:100%; background:linear-gradient(90deg,var(--blue),var(--blue-d)); border-radius:7px; }
+  .spon-ct { font:600 11.5px/1 var(--mono); color:var(--muted); text-transform:uppercase; letter-spacing:.04em; text-align:right; }
+  @media (max-width:560px){ .spon-row{ grid-template-columns:1fr 1fr; } .spon-bar{ display:none; } }
 
   /* topic spotlight */
   .sp-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:16px 0 4px; }
@@ -221,17 +275,13 @@
 </div></div>
 
 <nav><div class="wrap"><div class="bar">
-  <a href="#board" class="on">Big board</a>
-  <a href="#buzz">Buzzwords</a>
-  <a href="#cadence">Cadence</a>
-  <a href="#heatmap">Heatmap</a>
-  <a href="#ranks">Climbing</a>
-  <a href="#movers">Trending</a>
-  <a href="#network">Connections</a>
-  <a href="#compare">Head to head</a>
-  <a href="#trends">Chart it</a>
-  <a href="#search">Search</a>
-  <a href="#episodes">Episodes</a>
+  <a href="#board" data-sec="board" class="on">Big board</a>
+  <a href="#buzz" data-sec="buzz">Buzzwords</a>
+  <a href="#heatmap" data-sec="heatmap ranks movers streaks">Topics</a>
+  <a href="#sponsors" data-sec="sponsors">Sponsors</a>
+  <a href="#network" data-sec="network compare">Connections</a>
+  <a href="#trends" data-sec="trends search episodes">Explore</a>
+  <a href="#cadence" data-sec="cadence calendar">Timeline</a>
 </div></div></nav>
 
 <main class="wrap">
@@ -252,22 +302,15 @@
     <div class="cloud" id="cloud"></div>
   </section>
 
-  <section class="block" id="cadence">
-    <div class="eyebrow">Publishing rhythm</div>
-    <h2 class="sec">How often the Brew drops</h2>
-    <p class="sec-sub">How much the Brew is putting out, month by month.</p>
-    <div class="hint" id="pulseToggle" style="margin-bottom:4px">
-      <span class="pill on" data-mode="count">Episodes per month</span><span class="pill" data-mode="words">Avg length (words)</span>
-    </div>
-    <div class="chart-card"><canvas id="pulse" height="90"></canvas></div>
-  </section>
-
   <section class="block" id="heatmap">
     <div class="eyebrow">When topics peaked</div>
     <h2 class="sec">Topic heatmap</h2>
     <p class="sec-sub">Each row is a topic; darker cells are the months it got the most airtime. Click a topic to search it.</p>
-    <div class="hint" id="heatSort" style="margin-bottom:14px">
-      <span class="pill on" data-hs="theme">Group by theme</span><span class="pill" data-hs="peak">By peak month</span><span class="pill" data-hs="total">Most mentions</span>
+    <div class="hint" id="heatSort" style="margin-bottom:8px">
+      <span class="pill on" data-hs="theme">Group by theme</span><span class="pill" data-hs="peak">By peak period</span><span class="pill" data-hs="total">Most mentions</span>
+    </div>
+    <div class="hint granToggle" style="margin-bottom:14px">
+      Time detail: <span class="pill on" data-hg="quarter">By quarter</span><span class="pill" data-hg="month">By month</span>
     </div>
     <div class="heatwrap"><div class="heat" id="heat"></div></div>
   </section>
@@ -275,7 +318,10 @@
   <section class="block" id="ranks">
     <div class="eyebrow">Leaderboard over time</div>
     <h2 class="sec">Who's climbing</h2>
-    <p class="sec-sub">Each line is a topic's rank that month (top of the chart = most mentioned). Watch topics rise and fall.</p>
+    <p class="sec-sub">Each line is a topic's rank over time (top of the chart = most mentioned), shown while it sits in the top 8. Watch topics rise and fall.</p>
+    <div class="hint granToggle" style="margin-bottom:4px">
+      Time detail: <span class="pill on" data-hg="quarter">By quarter</span><span class="pill" data-hg="month">By month</span>
+    </div>
     <div class="chart-card"><canvas id="bump" height="120"></canvas></div>
   </section>
 
@@ -289,38 +335,68 @@
     <div class="radar" id="radarList"></div>
   </section>
 
+  <section class="block" id="streaks">
+    <div class="eyebrow">On a roll</div>
+    <h2 class="sec">Topic streaks</h2>
+    <p class="sec-sub">The longest run of back-to-back episodes a topic kept showing up in. Who just won't go away? Each card shows the headline from that run that actually named the topic, so you can see what put it in the news. Spot something off? <a href="https://github.com/dsbuddy/spillthebrew/issues" target="_blank" rel="noopener">Tell us here</a>.</p>
+    <div class="streaks" id="streakList"></div>
+  </section>
+
+  <section class="block" id="sponsors">
+    <div class="eyebrow">Who's footing the bill</div>
+    <h2 class="sec">Sponsor radar</h2>
+    <p class="sec-sub">The ad-read brands the Brew keeps coming back to, ranked by how many episodes they turn up in. Click one to read the episode where they got the most airtime.</p>
+    <div class="spon" id="sponList"></div>
+  </section>
+
   <section class="block" id="compare">
     <div class="eyebrow">Head to head</div>
     <h2 class="sec">Topic showdown</h2>
     <p class="sec-sub">Pick two topics and see who gets more airtime.</p>
     <div class="row" style="margin-top:4px">
-      <input class="q" id="c1" style="flex:1;min-width:140px" placeholder="First topic (e.g. nvidia)">
+      <select class="q sel" id="c1" style="flex:1;min-width:150px"></select>
       <span class="vs">vs</span>
-      <input class="q" id="c2" style="flex:1;min-width:140px" placeholder="Second topic (e.g. tesla)">
-      <button class="go" id="cgo">Compare</button>
+      <select class="q sel" id="c2" style="flex:1;min-width:150px"></select>
     </div>
     <div class="hint"><span class="chip" data-c="nvidia|tesla">nvidia vs tesla</span><span class="chip" data-c="openai|google">openai vs google</span><span class="chip" data-c="inflation|tariffs">inflation vs tariffs</span></div>
+    <div class="hint granToggle" style="margin-top:2px">
+      Time detail: <span class="pill on" data-hg="quarter">By quarter</span><span class="pill" data-hg="month">By month</span>
+    </div>
     <div id="cmpOut"></div>
   </section>
 
   <section class="block" id="network">
     <div class="eyebrow">What goes with what</div>
     <h2 class="sec">Connections</h2>
-    <p class="sec-sub">Topics that keep turning up in the same episode are pulled together. Thicker links = stronger pairing. Click a bubble to search it.</p>
+    <p class="sec-sub">Topics that keep turning up in the same episode are pulled together. Thicker links = stronger pairing. Bubbles are colored by theme. Drag them around; click one to open its profile.</p>
+    <div class="net-legend" id="netLegend"></div>
     <canvas id="net"></canvas>
   </section>
 
   <section class="block" id="trends">
     <div class="eyebrow">Mentions over time</div>
     <h2 class="sec">Chart any term</h2>
-    <p class="sec-sub">Compare how often topics come up, month by month.</p>
+    <p class="sec-sub">Compare how often topics come up over time.</p>
     <div class="row" style="margin-top:4px">
-      <input class="q" id="tq" style="flex:1;min-width:240px" placeholder="Compare terms, comma-separated (e.g. openai, nvidia, tariffs)">
+      <input class="q" id="tq" style="flex:1;min-width:200px" placeholder="Terms, comma-separated (e.g. openai, nvidia, tariffs)">
+      <select class="q sel" id="tadd" style="min-width:150px"></select>
       <button class="go" id="tgo">Chart it</button>
     </div>
-    <div class="hint"><span class="chip" data-t="openai, nvidia, google">big tech</span><span class="chip" data-t="tariffs, inflation, recession">macro</span><span class="chip" data-t="bitcoin, ethereum">crypto</span></div>
+    <div class="hint">
+      <span class="chip" data-t="openai, nvidia, google">big tech</span>
+      <span class="chip" data-t="tariffs, inflation, recession">macro signals</span>
+      <span class="chip" data-t="bitcoin, ethereum, crypto">crypto</span>
+      <span class="chip" data-t="tesla, spacex">musk world</span>
+      <span class="chip" data-t="fed, inflation, jobs">the fed watch</span>
+      <span class="chip" data-t="netflix, disney">streaming wars</span>
+      <span class="chip" data-t="layoffs, jobs, earnings">the job market</span>
+      <span class="chip" data-t="apple, microsoft, amazon">big cap tech</span>
+    </div>
     <div class="hint" id="trendMode" style="margin-top:2px">
       <span class="pill on" data-tm="count">Raw mentions</span><span class="pill" data-tm="share">Share of voice</span>
+    </div>
+    <div class="hint granToggle" style="margin-top:2px">
+      Time detail: <span class="pill on" data-hg="quarter">By quarter</span><span class="pill" data-hg="month">By month</span>
     </div>
     <div class="chart-card"><canvas id="chart" height="118"></canvas></div>
     <div id="topEps"></div>
@@ -342,9 +418,30 @@
     <input class="q" id="bq" placeholder="Find an episode by title...">
     <div id="blist"></div>
   </section>
+
+  <section class="block" id="cadence">
+    <div class="eyebrow">Publishing rhythm</div>
+    <h2 class="sec">How often the Brew drops</h2>
+    <p class="sec-sub">How much the Brew is putting out over time.</p>
+    <div class="hint" id="pulseToggle" style="margin-bottom:4px">
+      <span class="pill on" data-mode="count">Episode count</span><span class="pill" data-mode="words">Avg length (words)</span>
+    </div>
+    <div class="hint granToggle" style="margin-bottom:4px">
+      Time detail: <span class="pill on" data-hg="quarter">By quarter</span><span class="pill" data-hg="month">By month</span>
+    </div>
+    <div class="chart-card"><canvas id="pulse" height="90"></canvas></div>
+    <div class="len-stats" id="lenStats"></div>
+  </section>
+
+  <section class="block" id="calendar">
+    <div class="eyebrow">Every episode, by the day</div>
+    <h2 class="sec">The release calendar</h2>
+    <p class="sec-sub">One square per day the Brew dropped an episode. Darker = a longer episode. Click any square to read it.</p>
+    <div class="cal" id="cal"></div>
+  </section>
 </main>
 
-<footer><div class="wrap"><div class="line">An independent, fan-made search tool for the Morning Brew Daily podcast. Not affiliated with Morning Brew. Transcripts are generated from public episode audio and belong to their creators.</div></div></footer>
+<footer><div class="wrap"><div class="line">An independent, fan-made search tool for the Morning Brew Daily podcast. Not affiliated with Morning Brew. Transcripts are generated from public episode audio and belong to their creators.</div><div class="line" style="margin-top:8px;opacity:.75">Built by an associate producer.</div></div></footer>
 
 <div class="ov" id="ov"><div class="modal">
   <button class="x" onclick="closeReader()">&times;</button>
@@ -352,7 +449,7 @@
 </div></div>
 
 <script>
-let EP = [], IDX = {}, PH = {}, MONTHS = [];
+let EP = [], IDX = {}, PH = {}, MONTHS = [], SPON = {};
 const $ = s => document.querySelector(s);
 const esc = s => s.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 const fmt = n => n.toLocaleString();
@@ -389,7 +486,8 @@ const EMOJI = [
   ["new york times","📰"],["journal","📰"],["times","📰"],["social media","📱"],["media","📱"],
   ["new york city","🏙️"],["los angeles","🌴"],["san francisco","🌉"],["city","🏙️"],
   ["data center","🖥️"],["open source","💻"],["software","💻"],
-  ["world cup","⚽"],["college football","🏈"],["football","🏈"],["sports betting","🎲"],["betting","🎲"],
+  ["world cup","⚽"],["super bowl","🏈"],["college football","🏈"],["football","🏈"],["sports betting","🎲"],["betting","🎲"],
+  ["taylor swift","🎤"],["chief content officer","👔"],["content officer","👔"],["before jump","📈"],
 ];
 const emojiFor = t => { t=(t||"").toLowerCase(); for (const [k,e] of EMOJI) if (t.includes(k)) return e; return ""; };
 const emo = t => { const e = emojiFor(t); return e ? e+" " : ""; };
@@ -416,15 +514,16 @@ Promise.all([
   fetch("data/episodes.json").then(r=>r.json()),
   fetch("data/index.json").then(r=>r.json()),
   fetch("data/phrases.json").then(r=>r.ok?r.json():{}).catch(()=>({})),
-]).then(([eps, idx, ph]) => {
-  EP = eps; IDX = idx; PH = ph||{};
+  fetch("data/sponsors.json").then(r=>r.ok?r.json():{}).catch(()=>({})),
+]).then(([eps, idx, ph, spon]) => {
+  EP = eps; IDX = idx; PH = ph||{}; SPON = spon||{};
   MONTHS = [...new Set(eps.map(e=>e.date.slice(0,7)))].sort();
   const words = eps.reduce((s,e)=>s+(e.words||0),0);
   countUp($("#t-eps"), eps.length, fmt);
   $("#t-range").textContent = eps.length ? shortMo(eps[0].date.slice(0,7))+" - "+shortMo(eps[eps.length-1].date.slice(0,7)) : "-";
   countUp($("#t-words"), words, v => v>=1e6 ? (v/1e6).toFixed(1)+"M" : fmt(v));
   countUp($("#t-terms"), Object.keys(idx).length, fmt);
-  renderBoard(); renderCloud(); drawPulse(); renderHeatmap(); renderRanks(); renderMovers(); renderRadar(); renderCompare("nvidia","tesla"); renderNetwork(); renderBrowse(""); drawTrend("openai, nvidia, tariffs");
+  renderBoard(); renderCloud(); drawPulse(); renderLengthStats(); renderCalendar(); renderHeatmap(); renderRanks(); renderMovers(); renderStreaks(); renderRadar(); renderSponsors(); populateCompare("nvidia","tesla"); renderCompare("nvidia","tesla"); renderNetwork(); renderBrowse(""); drawTrend("openai, nvidia, tariffs");
 }).catch(() => { $("#board").innerHTML = '<div class="empty"><div class="big">&#9888;</div>Could not load data. Build the site and serve it over http.</div>'; });
 
 // count-up animation
@@ -438,7 +537,7 @@ function countUp(el, target, fmtFn) {
 // section scrollspy
 const navLinks = [...document.querySelectorAll("nav a")];
 const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) {
-  navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href")==="#"+e.target.id)); } }),
+  navLinks.forEach(a => a.classList.toggle("on", (a.dataset.sec||"").split(" ").includes(e.target.id))); } }),
   { rootMargin:"-45% 0px -50% 0px" });
 document.querySelectorAll("section.block").forEach(s => spy.observe(s));
 
@@ -517,12 +616,38 @@ function renderCloud() {
 const THEMES = [
   ["Politics & policy", ["trump","president","white house","administration","united states","washington","congress","senate","tariff","election","prime minister","national security","government","policy"]],
   ["Press & media", ["times","journal","post ","social media","media","headline"]],
-  ["Markets & money", ["wall street","stock","bond","dollar","billion","million","thousand","earnings","interest rate","inflation","recession","market","nasdaq","s&p"]],
+  ["Markets & money", ["wall street","stock","bond","dollar","billion","million","thousand","earnings","interest rate","inflation","recession","market","nasdaq","s&p","before jump"]],
   ["Tech & AI", ["data cent","chip","nvidia","openai","jensen","altman","chat gpt","open source","software","meta","google","apple","microsoft","tesla","spacex","elon musk"]],
-  ["Culture & consumer", ["box office","running shoe","video game","college football","sports betting","world cup","netflix","disney","taco bell","streaming"]],
+  ["Culture & consumer", ["box office","running shoe","video game","college football","sports betting","world cup","super bowl","taylor swift","netflix","disney","taco bell","streaming","content officer"]],
   ["Places", ["new york","los angeles","city","angeles","san francisco"]],
 ];
 const themeOf = ph => { for (const [name, keys] of THEMES) { if (keys.some(k => ph.includes(k))) return name; } return "Other"; };
+const THEME_COLORS = {
+  "Politics & policy":"#E40014", "Press & media":"#6A4CE2", "Markets & money":"#009767",
+  "Tech & AI":"#1C7FF2", "Culture & consumer":"#DD7400", "Places":"#C738A6", "Other":"#8A94A6",
+};
+const themeColor = ph => THEME_COLORS[themeOf(ph)] || THEME_COLORS.Other;
+
+// ---- Shared time-grain (used by every time-series chart/section) ----
+let GRAN = "quarter";
+// bucket MONTHS ("YYYY-MM", sorted) into the chosen grain -> [{label, months:[...]}]
+function gperiods() {
+  if (GRAN === "month") return MONTHS.map(m => ({ label:shortMo(m), months:[m] }));
+  const map = new Map();
+  MONTHS.forEach(m => { const [y,mo] = m.split("-"); const q = Math.floor((+mo-1)/3)+1; const key = y+"Q"+q;
+    if (!map.has(key)) map.set(key, { label:"Q"+q+" '"+y.slice(2), months:[] }); map.get(key).months.push(m); });
+  return [...map.values()];
+}
+const glabels = () => gperiods().map(p => p.label);
+const gagg = series => gperiods().map(p => p.months.reduce((a,m)=>a+(series[m]||0), 0));  // sum a monthly series per period
+// one toggle, many sections: any .granToggle flips the shared grain and re-renders all time charts
+function applyGran(g) {
+  if (g) GRAN = g;
+  document.querySelectorAll(".granToggle .pill").forEach(x => x.classList.toggle("on", x.dataset.hg===GRAN));
+  drawPulse(); renderHeatmap(); renderRanks(); drawTrend(trendTerms.join(", "));
+  const s1 = $("#c1"), s2 = $("#c2"); if (s1 && s2 && s1.value && s2.value) renderCompare(s1.value, s2.value);
+}
+document.addEventListener("click", e => { const p = e.target.closest(".granToggle .pill"); if (p) applyGran(p.dataset.hg); });
 
 let heatSort = "theme";
 document.querySelectorAll("#heatSort .pill").forEach(p => p.onclick = () => {
@@ -532,6 +657,8 @@ document.querySelectorAll("#heatSort .pill").forEach(p => p.onclick = () => {
 function renderHeatmap() {
   const box = $("#heat"); let list = topPhrases(16);
   if (!list.length || !MONTHS.length) { box.innerHTML = '<div class="empty" style="padding:16px">Not enough data yet.</div>'; return; }
+  const PER = gperiods();
+  const pval = (s,p) => p.months.reduce((a,m)=>a+(s[m]||0),0);
   let groups = null;
   if (heatSort === "theme") {
     const order = THEMES.map(t=>t[0]).concat("Other");
@@ -540,45 +667,67 @@ function renderHeatmap() {
     groups = order.filter(th => by[th]).map(th => [th, by[th]]);
     list = groups.flatMap(g => g[1]);
   } else if (heatSort === "peak") {
-    const peakIdx = ph => { const s = phSeries(ph); let bi=0, bv=-1; MONTHS.forEach((m,i)=>{ if (s[m]>bv){ bv=s[m]; bi=i; } }); return bi; };
+    const peakIdx = ph => { const s = phSeries(ph); let bi=0, bv=-1; PER.forEach((p,i)=>{ const v=pval(s,p); if (v>bv){ bv=v; bi=i; } }); return bi; };
     list = list.map(ph => ({ ph, pk:peakIdx(ph), t:phTotal(ph) })).sort((a,b)=> a.pk-b.pk || b.t-a.t).map(x=>x.ph);
   }
-  const cols = `158px repeat(${MONTHS.length},minmax(40px,1fr))`;
-  let html = `<div class="hrow" style="grid-template-columns:${cols}"><div></div>${MONTHS.map(m=>`<div class="hhead">${shortMo(m)}</div>`).join("")}</div>`;
-  const rowHtml = ph => { const s = phSeries(ph); const rowMax = Math.max(1, ...MONTHS.map(m=>s[m]));
+  const cols = `158px repeat(${PER.length},minmax(40px,1fr))`;
+  let html = `<div class="hrow" style="grid-template-columns:${cols}"><div></div>${PER.map(p=>`<div class="hhead">${p.label}</div>`).join("")}</div>`;
+  const rowHtml = ph => { const s = phSeries(ph); const vals = PER.map(p=>pval(s,p)); const rowMax = Math.max(1, ...vals);
     return `<div class="hrow" style="grid-template-columns:${cols}"><div class="hlabel" title="Topic profile: ${ph}" onclick='spotlight(${JSON.stringify(ph)})'>${emo(ph)}${ph}</div>` +
-      MONTHS.map(m => { const v = s[m]; const a = v ? (0.14 + 0.86*v/rowMax) : 0;
+      PER.map((p,i) => { const v = vals[i]; const a = v ? (0.14 + 0.86*v/rowMax) : 0;
         const peak = v && v===rowMax ? " pk" : "";
         const col = a>0.52 ? "#fff" : (v ? "var(--blue-d)" : "transparent");
-        return `<div class="cell${peak}" style="background:${v?`rgba(28,127,242,${a.toFixed(3)})`:"var(--line2)"};color:${col}" title="${ph} · ${shortMo(m)}: ${v} mention${v!==1?"s":""}" onclick='spotlight(${JSON.stringify(ph)})'>${v||""}</div>`;
+        return `<div class="cell${peak}" style="background:${v?`rgba(28,127,242,${a.toFixed(3)})`:"var(--line2)"};color:${col}" title="${ph} · ${p.label}: ${v} mention${v!==1?"s":""}" onclick='spotlight(${JSON.stringify(ph)})'>${v||""}</div>`;
       }).join("") + `</div>`; };
   if (groups) html += groups.map(([th, phs]) => `<div class="theme-head">${th}</div>` + phs.map(rowHtml).join("")).join("");
   else html += list.map(rowHtml).join("");
   box.innerHTML = html;
   const wrap = box.parentElement; let lg = wrap.querySelector(".heat-legend");
   if (!lg) { lg = document.createElement("div"); lg.className = "heat-legend"; wrap.appendChild(lg); }
-  lg.innerHTML = `Fewer<span class="ramp"></span>More mentions that month &nbsp;·&nbsp; outline = each topic's busiest month`;
+  lg.innerHTML = `Fewer<span class="ramp"></span>More mentions &nbsp;·&nbsp; outline = each topic's busiest ${GRAN==="month"?"month":"quarter"}`;
 }
 
 // ---- Rank bump chart ----
 let bump;
+const _epCache = {};
+function emojiPoint(t) {
+  const e = emojiFor(t); if (!e) return "circle";
+  if (_epCache[e]) return _epCache[e];
+  const dpr = window.devicePixelRatio||1, s = 22;
+  const c = document.createElement("canvas"); c.width = c.height = s*dpr;
+  const cx = c.getContext("2d"); cx.scale(dpr,dpr);
+  cx.font = "17px serif"; cx.textAlign = "center"; cx.textBaseline = "middle";
+  cx.fillText(e, s/2, s/2);
+  return (_epCache[e] = c);
+}
 function renderRanks() {
   if (MONTHS.length < 2) { return; }
-  const monthRanks = MONTHS.map(m => WATCH.map(t=>({t,n:seriesFor(t)[m]})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n));
-  const keep = new Set(); monthRanks.forEach(arr => arr.slice(0,6).forEach(x=>keep.add(x.t)));
-  let terms = [...keep].sort((a,b)=>totalFor(b)-totalFor(a)).slice(0,9);
-  const rankOf = (t,mi) => { const idx = monthRanks[mi].findIndex(x=>x.t===t); return idx<0 ? null : idx+1; };
-  const maxRank = Math.max(2, ...terms.flatMap((t)=>MONTHS.map((m,mi)=>rankOf(t,mi)||0)));
-  const sets = terms.map((t,k)=>({ label:t, data:MONTHS.map((m,mi)=>rankOf(t,mi)), borderColor:PAL[k%PAL.length], backgroundColor:PAL[k%PAL.length], tension:.25, borderWidth:2.5, pointRadius:4, pointHoverRadius:6, spanGaps:true }));
+  const PER = gperiods();
+  const CAP = 8;  // only chart a topic while it's in the top 8 that period (keeps the lines in a readable band)
+  const agg = {}; WATCH.forEach(t => agg[t] = gagg(seriesFor(t)));          // mentions per period, per topic
+  const perRanks = PER.map((_,pi) => WATCH.map(t=>({t,n:agg[t][pi]})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n));
+  const keep = new Set(); perRanks.forEach(arr => arr.slice(0,5).forEach(x=>keep.add(x.t)));
+  let terms = [...keep].sort((a,b)=>totalFor(b)-totalFor(a)).slice(0,5);     // fewer lines = less spaghetti
+  const rankOf = (t,pi) => { const idx = perRanks[pi].findIndex(x=>x.t===t); return (idx<0 || idx>=CAP) ? null : idx+1; };
+  const grain = GRAN==="month" ? "month" : "quarter";
+  const sets = terms.map((t,k)=>{ const ps = emojiPoint(t); const em = ps!=="circle";
+    const data = PER.map((p,pi)=>rankOf(t,pi));
+    let lastIdx = -1; data.forEach((v,i)=>{ if (v!=null) lastIdx = i; });  // emoji only at line's end
+    return { label:t, data, borderColor:PAL[k%PAL.length], backgroundColor:PAL[k%PAL.length],
+      tension:.3, borderWidth:2.5, pointStyle:ps, pointHitRadius:12, spanGaps:true,
+      pointRadius: ctx => ctx.dataIndex===lastIdx ? (em?13:4) : 0,
+      pointHoverRadius: ctx => ctx.dataIndex===lastIdx ? (em?15:6) : 0 }; });
   if (bump) bump.destroy();
   bump = new Chart($("#bump"), { type:"line",
-    data:{ labels:MONTHS.map(shortMo), datasets:sets },
-    options:{ responsive:true, maintainAspectRatio:true, interaction:{ mode:"nearest", intersect:false },
-      plugins:{ legend:{ position:"top", align:"start", labels:{ boxWidth:10, boxHeight:10, usePointStyle:true, font:{family:"Inter",size:12,weight:"600"} } },
+    data:{ labels:glabels(), datasets:sets },
+    plugins:[{ id:"legendGap", beforeInit(c){ const f = c.legend.fit; c.legend.fit = function(){ f.call(this); this.height += 20; }; } }],  // breathing room between legend and plot
+    options:{ responsive:true, maintainAspectRatio:true, interaction:{ mode:"nearest", intersect:false }, layout:{ padding:{ top:8, right:34, bottom:6, left:4 } },
+      plugins:{ legend:{ position:"top", align:"start", labels:{ boxWidth:22, boxHeight:4, usePointStyle:false, padding:6, font:{family:"Inter",size:12,weight:"600"} } },
         tooltip:{ backgroundColor:"#231F20", padding:10, cornerRadius:8, callbacks:{ label:c=>` ${c.dataset.label}: #${c.parsed.y}` } } },
-      scales:{ x:{ grid:{ display:false }, ticks:{ color:"#5B6670", font:{family:"Azeret Mono",size:11} } },
-        y:{ reverse:true, min:1, max:maxRank, grid:{ color:"#EFEDE6" }, border:{ display:false },
-            ticks:{ stepSize:1, color:"#5B6670", font:{family:"Azeret Mono",size:11}, callback:v=>"#"+v }, title:{ display:true, text:"rank that month", color:"#5B6670", font:{family:"Inter"} } } } } });
+      scales:{ x:{ grid:{ display:false }, ticks:{ color:"#5B6670", minRotation:45, maxRotation:45, autoSkipPadding:8, font:{family:"Azeret Mono",size:11} } },
+        y:{ reverse:true, min:0.5, max:CAP+0.5, grid:{ color:"#EFEDE6" }, border:{ display:false },
+            afterBuildTicks:a => { a.ticks = Array.from({length:CAP},(_,k)=>({value:k+1})); },   // keep whole-number ranks, but leave headroom past #1 and #8 so lines/emoji aren't clipped
+            ticks:{ color:"#5B6670", font:{family:"Azeret Mono",size:11}, callback:v=>"#"+v }, title:{ display:true, text:"rank that "+grain, color:"#5B6670", font:{family:"Inter"} } } } } });
 }
 
 // ---- Topic spotlight ----
@@ -632,10 +781,14 @@ function renderNetwork() {
   edges.sort((x,y)=>y.w-x.w); edges = edges.slice(0,70);
   const wmax = Math.max(1, ...edges.map(e=>e.w)); edges.forEach(e=>e.nw=e.w/wmax);
   const W = netCanvas.clientWidth||900, H = 500;
-  netNodes = names.map((ph,i)=>({ ph, r:8+22*Math.sqrt(tot[i]/tmax),
+  netNodes = names.map((ph,i)=>({ ph, r:8+22*Math.sqrt(tot[i]/tmax), col:themeColor(ph), em:emojiFor(ph),
     x:W/2+Math.cos(i/names.length*6.283)*W*0.3+(Math.random()-.5)*40,
     y:H/2+Math.sin(i/names.length*6.283)*H*0.3+(Math.random()-.5)*40, vx:0, vy:0 }));
   netEdges = edges;
+  const used = [...new Set(names.map(themeOf))];
+  const order = THEMES.map(t=>t[0]).concat("Other");
+  $("#netLegend").innerHTML = order.filter(t=>used.includes(t))
+    .map(t=>`<span class="nl"><i style="background:${THEME_COLORS[t]}"></i>${t}</span>`).join("");
   for (let it=0; it<50; it++) netStep();   // warm up so it opens already spread out
   sizeNet();
   if (!netBound) { netBound = true;
@@ -674,8 +827,126 @@ function drawNet(){ if(!netCtx) return; const W=netCanvas.clientWidth||900, H=50
     netCtx.strokeStyle = hot?"rgba(221,116,0,.5)":`rgba(28,127,242,${(0.07+0.22*e.nw).toFixed(3)})`;
     netCtx.lineWidth=(0.5+2.6*e.nw)*(hot?1.7:1); netCtx.beginPath(); netCtx.moveTo(a.x,a.y); netCtx.lineTo(b.x,b.y); netCtx.stroke(); });
   netNodes.forEach((n,i)=>{ const hot=netHover===i;
-    netCtx.fillStyle=hot?"#DD7400":"#1C7FF2"; netCtx.beginPath(); netCtx.arc(n.x,n.y,n.r,0,6.2832); netCtx.fill();
-    if (n.r>13 || hot){ netCtx.fillStyle="#231F20"; netCtx.font=`600 ${n.r>16?12.5:11}px Inter,sans-serif`; netCtx.textAlign="center"; netCtx.textBaseline="middle"; netCtx.fillText(emo(n.ph)+n.ph, n.x, n.y+n.r+9); } });
+    netCtx.globalAlpha = hot?1:0.92; netCtx.fillStyle=n.col; netCtx.beginPath(); netCtx.arc(n.x,n.y,n.r,0,6.2832); netCtx.fill(); netCtx.globalAlpha=1;
+    if (hot){ netCtx.lineWidth=2.5; netCtx.strokeStyle="#231F20"; netCtx.stroke(); }
+    if (n.em && n.r>=11){ netCtx.font=`${Math.min(n.r*1.15,22).toFixed(1)}px serif`; netCtx.textAlign="center"; netCtx.textBaseline="middle"; netCtx.fillText(n.em, n.x, n.y); }
+    if (n.r>13 || hot){ netCtx.fillStyle="#231F20"; netCtx.font=`600 ${n.r>16?12.5:11}px Inter,sans-serif`; netCtx.textAlign="center"; netCtx.textBaseline="middle"; netCtx.fillText(n.ph, n.x, n.y+n.r+9); } });
+}
+
+// ---- Episode length stats ----
+function renderLengthStats() {
+  const box = $("#lenStats"); if (!box || !EP.length) { if (box) box.innerHTML=""; return; }
+  const withW = EP.filter(e=>e.words);
+  if (!withW.length) { box.innerHTML=""; return; }
+  const sorted = [...withW].sort((a,b)=>b.words-a.words);
+  const longest = sorted[0], shortest = sorted[sorted.length-1];
+  const avg = Math.round(withW.reduce((s,e)=>s+e.words,0)/withW.length);
+  const epi = e => EP.indexOf(e);
+  const card = (lbl,ep) => `<div class="ls click" onclick='openReaderById(${epi(ep)})'><div class="ls-l">${lbl}</div><div class="ls-n">${fmt(ep.words)}</div><div class="ls-s">words &middot; ${esc(ep.title)}</div></div>`;
+  box.innerHTML = card("Longest episode",longest)
+    + `<div class="ls"><div class="ls-l">Typical episode</div><div class="ls-n">${fmt(avg)}</div><div class="ls-s">words on average</div></div>`
+    + card("Shortest episode",shortest);
+}
+
+// ---- Release calendar ----
+function renderCalendar() {
+  const box = $("#cal"); if (!box || !EP.length) return;
+  const byMonth = {}; EP.forEach((e,i)=>{ (byMonth[e.date.slice(0,7)] = byMonth[e.date.slice(0,7)]||{})[+e.date.slice(8,10)] = i; });
+  const wmax = Math.max(1, ...EP.map(e=>e.words||0));
+  const dim = (y,m) => new Date(y,m,0).getDate();
+  const WD = ["S","M","T","W","T","F","S"];
+  box.innerHTML = MONTHS.map(m => {
+    const [y,mo] = m.split("-").map(Number);
+    const map = byMonth[m] || {};
+    const head = WD.map(d=>`<span class="cwd">${d}</span>`).join("");
+    const lead = Array.from({length:new Date(y,mo-1,1).getDay()},()=>`<span class="cday pad"></span>`).join("");
+    const cells = Array.from({length:dim(y,mo)}, (_,k) => {
+      const d = k+1, i = map[d];
+      if (i==null) return `<span class="cday off">${d}</span>`;
+      const w = EP[i].words||0, a = (0.3 + 0.7*w/wmax);
+      return `<span class="cday on" style="background:rgba(28,127,242,${a.toFixed(3)});color:${a>0.62?"#fff":"var(--blue-d)"}" title="${esc(EP[i].title)} &middot; ${fmt(w)} words" onclick='openReaderById(${i})'>${d}</span>`;
+    }).join("");
+    return `<div class="cmon"><div class="cmon-l">${shortMo(m)}</div><div class="cdays">${head}${lead}${cells}</div></div>`;
+  }).join("");
+}
+
+// ---- Topic streaks ----
+// some topics headline under a different word, so match those too
+const WHY_ALIAS = {
+  fed:["fed","federal reserve","interest rate","interest rates","rate hike","rate cut","rate cuts","rates"],
+  oil:["oil","crude","opec","gas prices"], jobs:["jobs","jobless","unemployment","hiring","payrolls"],
+  earnings:["earnings","profit","quarterly results"], inflation:["inflation","cpi","prices"],
+  layoffs:["layoff","layoffs","job cuts"], housing:["housing","mortgage","home prices","homebuyers"],
+  crypto:["crypto","cryptocurrency"], recession:["recession"],
+};
+// the real "why": the episode headline in the run that actually names the topic -- that is what put it in the news.
+// returns up to 2 distinct headline clauses (most-mentioned first); empty when the topic never headlined.
+function streakReason(run, t) {
+  t = (t||"").toLowerCase();
+  const pats = WHY_ALIAS[t] || [t];
+  const re = new RegExp("\\b(" + pats.map(escRe).join("|") + ")\\b", "i");
+  const p = IDX[t]||{};
+  const hits = [];
+  run.forEach(i => { for (const part of EP[i].title.split(/\s*&\s*/)) {
+    if (re.test(part)) { hits.push({ n:p[i]||0, text:part.trim(), i }); break; } } });
+  hits.sort((a,b)=>b.n-a.n);
+  const seen = new Set(), picked = [];
+  for (const h of hits) { const k = h.text.toLowerCase().slice(0,22); if (seen.has(k)) continue; seen.add(k); picked.push(h); if (picked.length===2) break; }
+  return picked;
+}
+function renderStreaks() {
+  const box = $("#streakList"); if (!box) return;
+  const res = WATCH.map(t => {
+    const p = IDX[t]||{}; let best=0, cur=0, end=-1;
+    for (let i=0;i<EP.length;i++){ if (p[i]){ cur++; if (cur>best){ best=cur; end=i; } } else cur=0; }
+    return { t, best, end };
+  }).filter(x=>x.best>=2).sort((a,b)=>b.best-a.best).slice(0,12);
+  if (!res.length) { box.innerHTML = '<div class="empty" style="padding:16px">Not enough data yet.</div>'; return; }
+  const mx = res[0].best;
+  box.innerHTML = res.map(x => {
+    const s = EP[x.end-x.best+1], e = EP[x.end];
+    const range = s&&e ? `${shortMo(s.date.slice(0,7))} to ${shortMo(e.date.slice(0,7))}` : "";
+    const run = []; for (let i=x.end-x.best+1;i<=x.end;i++) run.push(i);
+    const why = streakReason(run, x.t);
+    const whyHtml = why.length
+      ? `<div class="stk-why"><span class="stk-whyk">in the news for</span> ${why.map(h=>`&ldquo;${esc(h.text)}&rdquo;`).join(" · ")}</div>`
+      : `<div class="stk-why stk-steady">A steady through-line those weeks, never the day's lead story.</div>`;
+    return `<div class="stk click" onclick='streakDetail(${JSON.stringify(x.t)})'>
+      <div class="stk-t">${emo(x.t)}${x.t}</div>
+      <div class="stk-bar"><span style="width:${(100*x.best/mx).toFixed(1)}%"></span></div>
+      <div class="stk-n">${x.best} in a row</div><div class="stk-s">${range}</div>${whyHtml}</div>`;
+  }).join("");
+}
+// drill-down: the consecutive episodes whose headlines carried the streak
+function streakDetail(t) {
+  t = (t||"").toLowerCase();
+  const p = IDX[t]||{}; let best=0, cur=0, end=-1;
+  for (let i=0;i<EP.length;i++){ if (p[i]){ cur++; if (cur>best){ best=cur; end=i; } } else cur=0; }
+  if (best < 2) { spotlight(t); return; }
+  const run = []; for (let i=end-best+1;i<=end;i++) run.push(i);
+  const s = EP[run[0]], e = EP[end]; const why = streakReason(run, t);
+  $("#modalBody").innerHTML = `<div class="ep-title" style="font-size:24px">${emo(t)}${esc(t)}</div>
+    <div class="date">${best} episodes in a row <span class="badge">${bigDate(s.date).replace(/, \d+$/,"")} &rarr; ${bigDate(e.date).replace(/, \d+$/,"")}</span></div>
+    ${why.length ? `<p class="sec-sub" style="margin:10px 0 2px">What put it in the news: ${why.map(h=>`&ldquo;<b>${esc(h.text)}</b>&rdquo;`).join(" and ")}. Every headline in the run:</p>` : `<p class="sec-sub" style="margin:10px 0 2px">No single headline drove it, it just kept coming up. Every headline in the run:</p>`}
+    ${run.map(i=>{const ep=EP[i];const n=p[i];return `<div class="card click" style="margin:8px 0" onclick='openReaderById(${i},${JSON.stringify(t)})'><div class="ep-title" style="font-size:15px">${esc(ep.title)}</div><div class="date">${bigDate(ep.date)}<span class="badge">${n} mention${n>1?"s":""}</span></div></div>`;}).join("")}
+    <button class="go" style="margin-top:12px;width:100%" onclick='closeReader();spotlight(${JSON.stringify(t)})'>See the full ${esc(t)} profile</button>`;
+  $("#ov").classList.add("on"); document.body.style.overflow="hidden";
+}
+
+// ---- Sponsor radar ----
+const SPON_EMOJI = { "LinkedIn":"💼","Altra":"👟","Liberty Mutual":"🛡️","Toyota":"🚗","Mint Mobile":"📱","Shopify":"🛍️","HelloFresh":"🥘","Squarespace":"🌐","NetSuite":"📊","Robinhood":"📈","Rocket Money":"🚀","Vanta":"🔐" };
+function renderSponsors() {
+  const box = $("#sponList"); if (!box) return;
+  const names = Object.keys(SPON);
+  if (!names.length) { box.innerHTML = '<div class="empty" style="padding:16px">No sponsor reads detected yet.</div>'; return; }
+  const rows = names.map(n => ({ n, eps:Object.keys(SPON[n]).length, reads:Object.values(SPON[n]).reduce((a,b)=>a+b,0),
+    best:+Object.entries(SPON[n]).sort((a,b)=>b[1]-a[1])[0][0] }));
+  const mx = Math.max(...rows.map(r=>r.eps)), top = rows[0];
+  box.innerHTML = `<p class="spon-tease">${SPON_EMOJI[top.n]||"📣"} <b>${esc(top.n)}</b> is the Brew's most loyal advertiser so far, read in <b>${top.eps}</b> of ${EP.length} episodes.</p>`
+    + rows.map(r => `<div class="spon-row click" onclick='openReaderById(${r.best},${JSON.stringify(r.n.toLowerCase())})'>
+        <div class="spon-nm">${SPON_EMOJI[r.n]||"📣"} ${esc(r.n)}</div>
+        <div class="spon-bar"><span style="width:${(100*r.eps/mx).toFixed(1)}%"></span></div>
+        <div class="spon-ct">${r.eps} ep${r.eps!==1?"s":""} &middot; ${fmt(r.reads)} read${r.reads!==1?"s":""}</div></div>`).join("");
 }
 
 // ---- Cadence ----
@@ -688,20 +959,27 @@ function drawPulse() {
   const words = pulseMode === "words";
   const cnt = Object.fromEntries(MONTHS.map(m=>[m,0])), wrd = Object.fromEntries(MONTHS.map(m=>[m,0]));
   EP.forEach(e => { const m = e.date.slice(0,7); if (m in cnt) { cnt[m]++; wrd[m]+=(e.words||0); } });
-  const data = MONTHS.map(m => words ? Math.round((wrd[m]/(cnt[m]||1))) : cnt[m]);
+  const P = gperiods();
+  const data = P.map(p => { const c = p.months.reduce((a,m)=>a+cnt[m],0), w = p.months.reduce((a,m)=>a+wrd[m],0);
+    return words ? Math.round(w/(c||1)) : c; });   // words mode = avg length (weighted), count mode = episodes
   if (pulse) pulse.destroy();
   pulse = new Chart($("#pulse"), { type:"bar",
-    data:{ labels:MONTHS.map(shortMo), datasets:[{ data, backgroundColor:"#1C7FF2", borderRadius:5, maxBarThickness:46 }] },
+    data:{ labels:glabels(), datasets:[{ data, backgroundColor:"#1C7FF2", borderRadius:5, maxBarThickness:46 }] },
     options:{ responsive:true, maintainAspectRatio:true, animation:{ duration:700 },
       plugins:{ legend:{ display:false }, tooltip:{ backgroundColor:"#231F20", padding:11, cornerRadius:9, displayColors:false,
         callbacks:{ label:c=> words ? fmt(c.parsed.y)+" words/episode" : c.parsed.y+" episode"+(c.parsed.y!==1?"s":"") }, titleFont:{family:"Inter"}, bodyFont:{family:"Inter"} } },
-      scales:{ x:{ grid:{ display:false }, ticks:{ color:"#5B6670", maxRotation:0, autoSkipPadding:14, font:{family:"Azeret Mono",size:11} } },
+      scales:{ x:{ grid:{ display:false }, ticks:{ color:"#5B6670", minRotation:45, maxRotation:45, autoSkipPadding:8, font:{family:"Azeret Mono",size:11} } },
         y:{ beginAtZero:true, grid:{ color:"#EFEDE6" }, border:{ display:false }, ticks:{ color:"#5B6670", precision:0, font:{family:"Azeret Mono",size:11} } } } } });
 }
 
 // ---- Head to head ----
 let cmpChart;
-$("#cgo").onclick = () => renderCompare($("#c1").value.trim(), $("#c2").value.trim());
+function populateCompare(a, b) {
+  const opts = [...WATCH].sort().map(t => `<option value="${t}">${emo(t)}${t}</option>`).join("");
+  const s1 = $("#c1"), s2 = $("#c2"); if (!s1 || !s2) return;
+  s1.innerHTML = opts; s2.innerHTML = opts; s1.value = a; s2.value = b;
+  s1.onchange = s2.onchange = () => renderCompare(s1.value, s2.value);
+}
 document.querySelectorAll("[data-c]").forEach(c => c.onclick = () => { const [a,b]=c.dataset.c.split("|"); $("#c1").value=a; $("#c2").value=b; renderCompare(a,b); });
 function renderCompare(a, b) {
   a=(a||"").toLowerCase(); b=(b||"").toLowerCase(); const out = $("#cmpOut");
@@ -717,13 +995,13 @@ function renderCompare(a, b) {
   const sa = seriesFor(a), sb = seriesFor(b);
   if (cmpChart) cmpChart.destroy();
   cmpChart = new Chart($("#cmpChart"), { type:"line",
-    data:{ labels:MONTHS.map(shortMo), datasets:[
-      { label:a, data:MONTHS.map(m=>sa[m]), borderColor:"#1C7FF2", backgroundColor:"#1C7FF2", tension:.3, borderWidth:2, pointRadius:2.5 },
-      { label:b, data:MONTHS.map(m=>sb[m]), borderColor:"#DD7400", backgroundColor:"#DD7400", tension:.3, borderWidth:2, pointRadius:2.5 } ] },
+    data:{ labels:glabels(), datasets:[
+      { label:a, data:gagg(sa), borderColor:"#1C7FF2", backgroundColor:"#1C7FF2", tension:.3, borderWidth:2, pointRadius:2.5 },
+      { label:b, data:gagg(sb), borderColor:"#DD7400", backgroundColor:"#DD7400", tension:.3, borderWidth:2, pointRadius:2.5 } ] },
     options:{ responsive:true, maintainAspectRatio:true, interaction:{ mode:"index", intersect:false },
       plugins:{ legend:{ position:"top", align:"start", labels:{ boxWidth:10, boxHeight:10, usePointStyle:true, font:{family:"Inter",size:13,weight:"600"} } },
         tooltip:{ backgroundColor:"#231F20", padding:11, cornerRadius:9 } },
-      scales:{ x:{ grid:{ display:false }, ticks:{ color:"#5B6670", font:{family:"Azeret Mono",size:11} } },
+      scales:{ x:{ grid:{ display:false }, ticks:{ color:"#5B6670", minRotation:45, maxRotation:45, autoSkipPadding:8, font:{family:"Azeret Mono",size:11} } },
         y:{ beginAtZero:true, grid:{ color:"#EFEDE6" }, border:{ display:false }, ticks:{ color:"#5B6670", precision:0, font:{family:"Azeret Mono",size:11} } } } } });
 }
 
@@ -733,6 +1011,13 @@ const PAL = document.body.dataset.palette.split(",");
 $("#tgo").onclick = () => drawTrend($("#tq").value);
 $("#tq").addEventListener("keydown", e => { if (e.key==="Enter") drawTrend(e.target.value); });
 document.querySelectorAll("[data-t]").forEach(c => c.onclick = () => drawTrend(c.dataset.t));
+(function(){ const s = $("#tadd"); if (!s) return;
+  s.innerHTML = `<option value="">+ Add a topic</option>` + [...WATCH].sort().map(t=>`<option value="${t}">${emo(t)}${t}</option>`).join("");
+  s.onchange = () => { const t = s.value; if (!t) return;
+    const cur = trendTerms.filter(Boolean);
+    if (!cur.includes(t)) cur.push(t);
+    drawTrend(cur.join(", ")); s.value = ""; };
+})();
 document.querySelectorAll("#trendMode .pill").forEach(p => p.onclick = () => {
   document.querySelectorAll("#trendMode .pill").forEach(x=>x.classList.toggle("on", x===p));
   trendMode = p.dataset.tm; drawTrend(trendTerms.join(", "));
@@ -742,19 +1027,19 @@ function drawTrend(raw) {
   if (!terms.length) return;
   trendTerms = terms; $("#tq").value = terms.join(", ");
   const share = trendMode === "share";
-  const rawPer = terms.map(seriesFor);
-  const totById = MONTHS.map((m,mi) => rawPer.reduce((s,per)=> s+per[m], 0));
-  const sets = terms.map((t,k) => { const per = rawPer[k];
-    const data = MONTHS.map((m,mi) => share ? (totById[mi] ? +(per[m]/totById[mi]*100).toFixed(1) : 0) : per[m]);
+  const aggPer = terms.map(t => gagg(seriesFor(t)));                          // each term's mentions per period
+  const totPer = aggPer.length ? aggPer[0].map((_,pi)=>aggPer.reduce((s,a)=>s+a[pi],0)) : [];
+  const sets = terms.map((t,k) => {
+    const data = aggPer[k].map((v,pi) => share ? (totPer[pi] ? +(v/totPer[pi]*100).toFixed(1) : 0) : v);
     return { label:t, data, borderColor:PAL[k%PAL.length], backgroundColor:PAL[k%PAL.length], tension:.3, borderWidth:2, pointRadius:2.5, pointHoverRadius:5 }; });
   if (chart) chart.destroy();
   chart = new Chart($("#chart"), { type:"line",
-    data:{ labels:MONTHS.map(shortMo), datasets:sets },
+    data:{ labels:glabels(), datasets:sets },
     options:{ responsive:true, maintainAspectRatio:true, interaction:{ mode:"index", intersect:false }, animation:{ duration:650 },
       plugins:{ legend:{ position:"top", align:"start", labels:{ boxWidth:10, boxHeight:10, usePointStyle:true, font:{family:"Inter",size:13,weight:"600"} } },
         tooltip:{ backgroundColor:"#231F20", padding:11, cornerRadius:9, titleFont:{family:"Inter",size:12}, bodyFont:{family:"Inter",size:13},
           callbacks: share ? { label:c=>` ${c.dataset.label}: ${c.parsed.y}%` } : {} } },
-      scales:{ x:{ grid:{ display:false }, ticks:{ color:"#5B6670", maxRotation:0, autoSkipPadding:16, font:{family:"Azeret Mono",size:11} } },
+      scales:{ x:{ grid:{ display:false }, ticks:{ color:"#5B6670", minRotation:45, maxRotation:45, autoSkipPadding:8, font:{family:"Azeret Mono",size:11} } },
         y:{ beginAtZero:true, max: share?100:undefined, grid:{ color:"#EFEDE6" }, border:{ display:false }, ticks:{ color:"#5B6670", precision:0, callback:v=>share?v+"%":v, font:{family:"Azeret Mono",size:11} }, title:{ display:true, text: share?"share of voice":"mentions", color:"#5B6670", font:{family:"Inter"} } } } } });
   renderTopEps(terms);
 }

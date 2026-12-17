@@ -17,7 +17,7 @@ REMOTE="$(git config --get remote.origin.url)"
   git init -q
   git checkout -q -b gh-pages
   git add -A
-  git -c user.email=noreply@users.noreply.github.com -c user.name=dsbuddy commit -qm "Publish site"
+  git -c user.email=36649895+dsbuddy@users.noreply.github.com -c user.name=dsbuddy commit -qm "Publish site"
   git push -q -f "$REMOTE" gh-pages
 )
 rm -rf "$TMP"
