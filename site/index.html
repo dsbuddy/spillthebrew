@@ -127,7 +127,9 @@
   .modal { background:#fff; border-radius:18px; max-width:760px; width:100%; padding:24px 26px 28px; box-shadow:0 20px 60px rgba(0,0,0,.3); }
   .modal .x { float:right; border:none; background:var(--line2); border-radius:9px; width:34px; height:34px; font-size:18px; cursor:pointer; color:var(--ink); }
   .modal .x:hover { background:var(--blue-l); }
-  #reader { white-space:pre-wrap; font-size:15px; line-height:1.85; max-height:60vh; overflow:auto; border-top:1px solid var(--line); margin-top:14px; padding-top:16px; color:#222; }
+  #reader { font-size:15.5px; line-height:1.8; max-height:60vh; overflow:auto; border-top:1px solid var(--line); margin-top:14px; padding-top:16px; color:#2a2a2a; }
+  #reader p { margin:0 0 15px; }
+  #reader p:first-child { margin-top:0; }
 
   a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
   footer { padding:34px 0 56px; color:var(--muted); font-size:13px; }
@@ -157,6 +159,24 @@
   .cmp .side .lbl { font:600 11px/1 var(--mono); color:var(--muted); text-transform:uppercase; letter-spacing:.07em; margin-top:6px; }
   .cmp .mid { font:800 13px/1 var(--mono); color:var(--muted); }
   .cmp .side .crown { color:var(--blue); font:700 11px/1 var(--mono); margin-top:8px; text-transform:uppercase; letter-spacing:.06em; }
+
+  /* buzzword cloud */
+  .cloud { display:flex; flex-wrap:wrap; align-items:center; gap:4px 16px; line-height:1.1; }
+  .cloud .w { cursor:pointer; font-family:var(--head); font-weight:700; letter-spacing:-.01em; transition:transform .1s, color .1s; }
+  .cloud .w:hover { color:var(--amber-d)!important; transform:scale(1.06); }
+
+  /* heatmap */
+  .heatwrap { overflow-x:auto; padding-bottom:6px; }
+  .heat { display:grid; gap:4px; min-width:440px; }
+  .hrow { display:grid; align-items:center; gap:4px; }
+  .hlabel { font:700 13px/1.2 var(--sans); text-align:right; padding-right:4px; cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .hlabel:hover { color:var(--blue); }
+  .hhead { font:600 10px/1 var(--mono); color:var(--muted); text-transform:uppercase; letter-spacing:.04em; text-align:center; }
+  .cell { height:28px; border-radius:6px; background:var(--line2); cursor:pointer; }
+  .cell:hover { outline:2px solid var(--ink); outline-offset:-2px; }
+
+  /* connections network */
+  #net { width:100%; height:440px; display:block; background:#fff; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); margin-top:16px; cursor:grab; }
 
   /* topic tags on episode cards */
   .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:11px; }
@@ -189,8 +209,11 @@
 
 <nav><div class="wrap"><div class="bar">
   <a href="#board" class="on">Big board</a>
+  <a href="#buzz">Buzzwords</a>
   <a href="#cadence">Cadence</a>
+  <a href="#heatmap">Heatmap</a>
   <a href="#movers">Trending</a>
+  <a href="#network">Connections</a>
   <a href="#compare">Head to head</a>
   <a href="#trends">Chart it</a>
   <a href="#search">Search</a>
@@ -208,6 +231,13 @@
     <div class="board" id="boardList"></div>
   </section>
 
+  <section class="block" id="buzz">
+    <div class="eyebrow">Straight from the transcripts</div>
+    <h2 class="sec">Buzzwords</h2>
+    <p class="sec-sub">The phrases the Brew actually says most, pulled automatically from every episode. Bigger = more airtime. Click to search.</p>
+    <div class="cloud" id="cloud"></div>
+  </section>
+
   <section class="block" id="cadence">
     <div class="eyebrow">Publishing rhythm</div>
     <h2 class="sec">How often the Brew drops</h2>
@@ -216,6 +246,13 @@
       <span class="pill on" data-mode="count">Episodes per month</span><span class="pill" data-mode="words">Avg length (words)</span>
     </div>
     <div class="chart-card"><canvas id="pulse" height="90"></canvas></div>
+  </section>
+
+  <section class="block" id="heatmap">
+    <div class="eyebrow">When topics peaked</div>
+    <h2 class="sec">Topic heatmap</h2>
+    <p class="sec-sub">Each row is a topic; darker cells are the months it got the most airtime. Click a topic to chart it.</p>
+    <div class="heatwrap"><div class="heat" id="heat"></div></div>
   </section>
 
   <section class="block" id="movers">
@@ -240,6 +277,13 @@
     </div>
     <div class="hint"><span class="chip" data-c="nvidia|tesla">nvidia vs tesla</span><span class="chip" data-c="openai|google">openai vs google</span><span class="chip" data-c="inflation|tariffs">inflation vs tariffs</span></div>
     <div id="cmpOut"></div>
+  </section>
+
+  <section class="block" id="network">
+    <div class="eyebrow">What goes with what</div>
+    <h2 class="sec">Connections</h2>
+    <p class="sec-sub">Topics that keep turning up in the same episode are pulled together. Thicker links = stronger pairing. Click a bubble to search it.</p>
+    <canvas id="net"></canvas>
   </section>
 
   <section class="block" id="trends">
@@ -284,7 +328,7 @@
 </div></div>
 
 <script>
-let EP = [], IDX = {}, MONTHS = [];
+let EP = [], IDX = {}, PH = {}, MONTHS = [];
 const $ = s => document.querySelector(s);
 const esc = s => s.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 const fmt = n => n.toLocaleString();
@@ -324,15 +368,16 @@ boardSkeleton();
 Promise.all([
   fetch("data/episodes.json").then(r=>r.json()),
   fetch("data/index.json").then(r=>r.json()),
-]).then(([eps, idx]) => {
-  EP = eps; IDX = idx;
+  fetch("data/phrases.json").then(r=>r.ok?r.json():{}).catch(()=>({})),
+]).then(([eps, idx, ph]) => {
+  EP = eps; IDX = idx; PH = ph||{};
   MONTHS = [...new Set(eps.map(e=>e.date.slice(0,7)))].sort();
   const words = eps.reduce((s,e)=>s+(e.words||0),0);
   countUp($("#t-eps"), eps.length, fmt);
   $("#t-range").textContent = eps.length ? shortMo(eps[0].date.slice(0,7))+" – "+shortMo(eps[eps.length-1].date.slice(0,7)) : "-";
   countUp($("#t-words"), words, v => v>=1e6 ? (v/1e6).toFixed(1)+"M" : fmt(v));
   countUp($("#t-terms"), Object.keys(idx).length, fmt);
-  renderBoard(); drawPulse(); renderMovers(); renderRadar(); renderCompare("nvidia","tesla"); renderBrowse(""); drawTrend("openai, nvidia, tariffs");
+  renderBoard(); renderCloud(); drawPulse(); renderHeatmap(); renderMovers(); renderRadar(); renderCompare("nvidia","tesla"); renderNetwork(); renderBrowse(""); drawTrend("openai, nvidia, tariffs");
 }).catch(() => { $("#board").innerHTML = '<div class="empty"><div class="big">&#9888;</div>Could not load data. Build the site and serve it over http.</div>'; });
 
 // count-up animation
@@ -401,6 +446,81 @@ function renderRadar() {
   rows.forEach(r => { const el = document.createElement("div"); el.className = "r";
     el.innerHTML = `<b>${r.t}</b><span>First heard ${bigDate(r.d)}</span>`;
     el.onclick = () => drawTrend(r.t); box.appendChild(el); });
+}
+
+// ---- Phrase helpers ----
+const phTotal = ph => Object.values(PH[ph]||{}).reduce((a,b)=>a+b,0);
+const phSeries = ph => { const per = Object.fromEntries(MONTHS.map(m=>[m,0])); for (const [i,c] of Object.entries(PH[ph]||{})) { const m = EP[i].date.slice(0,7); if (m in per) per[m]+=c; } return per; };
+const topPhrases = n => Object.keys(PH).sort((a,b)=>phTotal(b)-phTotal(a)).slice(0,n);
+
+// ---- Buzzword cloud ----
+function renderCloud() {
+  const box = $("#cloud"); const list = topPhrases(46);
+  if (!list.length) { box.innerHTML = '<div class="empty" style="padding:16px">No phrases extracted yet.</div>'; return; }
+  const max = phTotal(list[0]), min = phTotal(list[list.length-1]);
+  const shades = ["#9fc5f5","#6ea8f0","#3f8bec","#1C7FF2","#1666C2","#114C91"];
+  box.innerHTML = list.map(ph => { const t = phTotal(ph); const r = (t-min)/((max-min)||1);
+    const size = (15 + r*27).toFixed(1); const col = shades[Math.min(5, Math.floor(r*5.999))];
+    return `<span class="w" style="font-size:${size}px;color:${col}" title="${t} mentions across ${Object.keys(PH[ph]).length} episodes" onclick='runSearch(${JSON.stringify(ph)})'>${ph}</span>`;
+  }).join("");
+}
+
+// ---- Topic heatmap ----
+function renderHeatmap() {
+  const box = $("#heat"); const list = topPhrases(14);
+  if (!list.length || !MONTHS.length) { box.innerHTML = '<div class="empty" style="padding:16px">Not enough data yet.</div>'; return; }
+  const cols = `148px repeat(${MONTHS.length},minmax(26px,1fr))`;
+  let html = `<div class="hrow" style="grid-template-columns:${cols}"><div></div>${MONTHS.map(m=>`<div class="hhead">${shortMo(m)}</div>`).join("")}</div>`;
+  list.forEach(ph => { const s = phSeries(ph); const rowMax = Math.max(1, ...MONTHS.map(m=>s[m]));
+    html += `<div class="hrow" style="grid-template-columns:${cols}"><div class="hlabel" title="${ph}" onclick='runSearch(${JSON.stringify(ph)})'>${ph}</div>` +
+      MONTHS.map(m => { const v = s[m]; const a = v ? (0.12 + 0.88*v/rowMax) : 0;
+        return `<div class="cell" style="background:${v?`rgba(28,127,242,${a.toFixed(3)})`:"var(--line2)"}" title="${ph} · ${shortMo(m)}: ${v} mention${v!==1?"s":""}" onclick='runSearch(${JSON.stringify(ph)})'></div>`;
+      }).join("") + `</div>`;
+  });
+  box.innerHTML = html;
+}
+
+// ---- Connections network ----
+let netNodes=[], netEdges=[], netCanvas, netCtx, netHover=-1, netBound=false;
+function renderNetwork() {
+  netCanvas = $("#net"); if (!netCanvas) return; netCtx = netCanvas.getContext("2d");
+  const names = topPhrases(22);
+  if (names.length < 2) { netCtx.clearRect(0,0,netCanvas.width,netCanvas.height); return; }
+  const epsets = names.map(ph => new Set(Object.keys(PH[ph]||{})));
+  const tot = names.map(phTotal), tmax = Math.max(...tot);
+  let edges = [];
+  for (let i=0;i<names.length;i++) for (let j=i+1;j<names.length;j++) { let c=0; epsets[i].forEach(e=>{ if(epsets[j].has(e)) c++; }); if (c>=3) edges.push({a:i,b:j,w:c}); }
+  edges.sort((x,y)=>y.w-x.w); edges = edges.slice(0,70);
+  const wmax = Math.max(1, ...edges.map(e=>e.w)); edges.forEach(e=>e.nw=e.w/wmax);
+  const W = netCanvas.clientWidth||900, H = 440;
+  netNodes = names.map((ph,i)=>({ ph, r:8+22*Math.sqrt(tot[i]/tmax),
+    x:W/2+Math.cos(i/names.length*6.283)*W*0.3+(Math.random()-.5)*40,
+    y:H/2+Math.sin(i/names.length*6.283)*H*0.3+(Math.random()-.5)*40, vx:0, vy:0 }));
+  netEdges = edges;
+  for (let it=0; it<440; it++) {
+    for (let i=0;i<netNodes.length;i++){ const a=netNodes[i];
+      for (let j=i+1;j<netNodes.length;j++){ const b=netNodes[j]; let dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy||1,d=Math.sqrt(d2); const f=4400/d2,ux=dx/d,uy=dy/d; a.vx+=ux*f;a.vy+=uy*f;b.vx-=ux*f;b.vy-=uy*f; }
+      a.vx+=(W/2-a.x)*0.002; a.vy+=(H/2-a.y)*0.002; }
+    netEdges.forEach(e=>{ const a=netNodes[e.a],b=netNodes[e.b]; let dx=b.x-a.x,dy=b.y-a.y,d=Math.sqrt(dx*dx+dy*dy)||1; const rest=66+(1-e.nw)*120,f=(d-rest)*0.02,ux=dx/d,uy=dy/d; a.vx+=ux*f;a.vy+=uy*f;b.vx-=ux*f;b.vy-=uy*f; });
+    netNodes.forEach(n=>{ n.x+=(n.vx*=0.85); n.y+=(n.vy*=0.85); n.x=Math.max(n.r+4,Math.min(W-n.r-4,n.x)); n.y=Math.max(n.r+4,Math.min(H-n.r-4,n.y)); });
+  }
+  sizeNet(); drawNet();
+  if (!netBound) { netBound = true;
+    netCanvas.addEventListener("mousemove", e => { const rc=netCanvas.getBoundingClientRect(),mx=e.clientX-rc.left,my=e.clientY-rc.top; let h=-1;
+      for (let i=netNodes.length-1;i>=0;i--){ const n=netNodes[i]; if ((mx-n.x)**2+(my-n.y)**2<=n.r*n.r){ h=i; break; } }
+      if (h!==netHover){ netHover=h; netCanvas.style.cursor=h>=0?"pointer":"grab"; drawNet(); } });
+    netCanvas.addEventListener("click", () => { if (netHover>=0) runSearch(netNodes[netHover].ph); });
+    window.addEventListener("resize", () => { if (netNodes.length){ sizeNet(); drawNet(); } });
+  }
+}
+function sizeNet(){ const dpr=window.devicePixelRatio||1, W=netCanvas.clientWidth||900, H=440; netCanvas.width=W*dpr; netCanvas.height=H*dpr; netCtx.setTransform(dpr,0,0,dpr,0,0); }
+function drawNet(){ if(!netCtx) return; const W=netCanvas.clientWidth||900, H=440; netCtx.clearRect(0,0,W,H);
+  netEdges.forEach(e=>{ const a=netNodes[e.a],b=netNodes[e.b],hot=netHover===e.a||netHover===e.b;
+    netCtx.strokeStyle = hot?"rgba(221,116,0,.5)":`rgba(28,127,242,${(0.07+0.22*e.nw).toFixed(3)})`;
+    netCtx.lineWidth=(0.5+2.6*e.nw)*(hot?1.7:1); netCtx.beginPath(); netCtx.moveTo(a.x,a.y); netCtx.lineTo(b.x,b.y); netCtx.stroke(); });
+  netNodes.forEach((n,i)=>{ const hot=netHover===i;
+    netCtx.fillStyle=hot?"#DD7400":"#1C7FF2"; netCtx.beginPath(); netCtx.arc(n.x,n.y,n.r,0,6.2832); netCtx.fill();
+    if (n.r>13 || hot){ netCtx.fillStyle="#231F20"; netCtx.font=`600 ${n.r>16?12.5:11}px Inter,sans-serif`; netCtx.textAlign="center"; netCtx.textBaseline="middle"; netCtx.fillText(n.ph, n.x, n.y+n.r+9); } });
 }
 
 // ---- Cadence ----
@@ -559,10 +679,23 @@ function openReader(ep, hl) {
     ${ep.summary ? "<div class='snip'>"+esc(ep.summary)+"</div>" : ""}
     <div id="reader" class="muted">loading transcript...</div>`;
   $("#ov").classList.add("on"); document.body.style.overflow="hidden";
-  fetch(ep.txt).then(r=>r.text()).then(txt => { let html = esc(txt);
-    if (hl) hl.split(/\s+/).forEach(t => { if(t) html = html.replace(new RegExp("("+escRe(t)+")","ig"), "<mark>$1</mark>"); });
+  fetch(ep.txt).then(r=>r.text()).then(txt => {
+    const html = formatTranscript(txt).map(p => {
+      let h = esc(p);
+      if (hl) hl.split(/\s+/).forEach(t => { if(t) h = h.replace(new RegExp("("+escRe(t)+")","ig"), "<mark>$1</mark>"); });
+      return "<p>"+h+"</p>";
+    }).join("");
     const r = $("#reader"); r.classList.remove("muted"); r.innerHTML = html;
     const m = r.querySelector("mark"); if (m) m.scrollIntoView({block:"center"}); });
+}
+function formatTranscript(txt) {
+  const clean = txt.replace(/\r/g," ").replace(/[ \t]+/g," ").trim();
+  if (!clean) return ["(empty transcript)"];
+  const sents = clean.split(/(?<=[.?!])\s+(?=["'A-Z0-9])/);
+  const paras = []; let buf = [];
+  for (const s of sents) { buf.push(s); if (buf.length >= 3) { paras.push(buf.join(" ")); buf = []; } }
+  if (buf.length) paras.push(buf.join(" "));
+  return paras;
 }
 function closeReader() { $("#ov").classList.remove("on"); document.body.style.overflow=""; }
 $("#ov").addEventListener("click", e => { if (e.target.id==="ov") closeReader(); });

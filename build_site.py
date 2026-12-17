@@ -15,21 +15,46 @@ SITE = ROOT / "site" / "data"; TXT = SITE / "txt"
 TXT.mkdir(parents=True, exist_ok=True)
 
 STOP = set("the a an and or but of to in on at for with is are was were be been being "
-           "this that these those it its as by from we you they he she him her his their "
-           "i me my our your so if then than too very just about into out up down over "
-           "have has had do does did will would can could should may might not no yes "
-           "what when where who how why which there here all some any more most other "
-           "also like get got going go one two new now today day said say says going".split())
+           "this that these those it its as by from we you they he she him her his their them "
+           "i me my our your so if then than too very just about into out up down over off "
+           "have has had do does did will would can could should may might not no yes dont "
+           "what when where who how why which there here all some any more most other another "
+           "also like get got going go one two three new now today day said say says see "
+           "really think know people thing things time lot want need make made making good "
+           "big little come first last look right well back even much many kind sort stuff "
+           "actually basically gonna wanna yeah okay ok guys brew morning daily episode show "
+           "podcast welcome listen week year years week's percent gonna let us he's she's "
+           "they're we're you're that's it's there's here's going been thing going talk talking "
+           "coming week ahead happening happened happen because would could should around "
+           # audio cues + recurring ad-read / production filler (boilerplate, not news)
+           "music upbeat playing intro outro applause laughter sound ride let's producer "
+           "olivia toby neal linkedin roas mbd com sponsor sponsored promo ads offer code "
+           "conditions apply terms campaign networks roas incredible seems instead "
+           # show crew, credits, outro and generic filler phrases
+           "nina miller neil freiman emily lake technical direction credits headlines "
+           "inaudible send email anything else every single seen we've final story stories "
+           "number let's talk coming you've it'll we'll segment host "
+           "raymond liu devin emery liberty mutual thinking few past wearing".split())
 
 def tokens(text):
     for w in re.findall(r"[a-z][a-z'&-]{2,}", text.lower()):
         if w not in STOP:
             yield w
 
+def phrases(text):
+    """Adjacent content-word bigrams and trigrams (real phrases the show uses)."""
+    toks = re.findall(r"[a-z][a-z'&-]{2,}", text.lower())
+    for n in (2, 3):
+        for j in range(len(toks) - n + 1):
+            gram = toks[j:j+n]
+            if all(w not in STOP for w in gram):
+                yield " ".join(gram)
+
 def main():
     bases = sorted((p.stem for p in TDIR.glob("*.txt")))  # oldest->newest by YYYY-MM-DD prefix
     episodes = []
     index = collections.defaultdict(lambda: collections.defaultdict(int))
+    phrase_idx = collections.defaultdict(lambda: collections.defaultdict(int))
     for i, b in enumerate(bases):
         text = (TDIR / f"{b}.txt").read_text(errors="replace")
         meta = {}
@@ -49,11 +74,23 @@ def main():
         })
         for tok, c in collections.Counter(tokens(text)).items():
             index[tok][i] = c
+        for ph, c in collections.Counter(phrases(text)).items():
+            phrase_idx[ph][i] = c
     (SITE / "episodes.json").write_text(json.dumps(episodes, separators=(",", ":")))
     # keep the index lean: drop ultra-rare tokens (likely transcription noise)
     lean = {t: p for t, p in index.items() if sum(p.values()) >= 2}
     (SITE / "index.json").write_text(json.dumps({t: p for t, p in lean.items()}, separators=(",", ":")))
-    print(f"episodes: {len(episodes)} | tokens: {len(lean)} | "
+    # phrases: keep the strongest editorial phrases.
+    #  - >=3 total mentions and in >=2 episodes (real, not a one-off)
+    #  - but NOT in more than 55% of episodes (that's boilerplate: intros, ad reads, catchphrases)
+    n_eps = max(1, len(bases))
+    ceiling = 0.55 * n_eps
+    ph_scored = [(ph, p, sum(p.values()), len(p)) for ph, p in phrase_idx.items()]
+    ph_scored = [x for x in ph_scored if x[2] >= 3 and 2 <= x[3] <= ceiling]
+    ph_scored.sort(key=lambda x: x[2], reverse=True)
+    top = {ph: p for ph, p, tot, eps in ph_scored[:300]}
+    (SITE / "phrases.json").write_text(json.dumps(top, separators=(",", ":")))
+    print(f"episodes: {len(episodes)} | tokens: {len(lean)} | phrases: {len(top)} | "
           f"range: {episodes[0]['date'] if episodes else '-'} .. {episodes[-1]['date'] if episodes else '-'}")
 
 if __name__ == "__main__":
