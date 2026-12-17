@@ -32,7 +32,7 @@ def main():
     fig, ax = plt.subplots(figsize=(12, 5))
     for t in terms:
         ax.plot(months, [data[m][t] for m in months], marker="o", label=t, linewidth=2)
-    ax.set_title("Term mentions per month — Morning Brew Daily")
+    ax.set_title("Term mentions per month - Morning Brew Daily")
     ax.set_ylabel("mentions"); ax.legend(); ax.grid(alpha=.3)
     step = max(1, len(months)//12)
     ax.set_xticks(range(0, len(months), step)); ax.set_xticklabels(months[::step], rotation=45, ha="right")

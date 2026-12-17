@@ -30,7 +30,7 @@ def main():
         for m in hits[:3]:
             s = max(0, m.start() - a.context); e = min(len(text), m.end() + a.context)
             snip = re.sub(r"\s+", " ", text[s:e]).strip()
-            print(f"  …{snip}…")
+            print(f"  ...{snip}...")
     print(f"\n{total} hits across {eps} episodes.")
 
 if __name__ == "__main__":

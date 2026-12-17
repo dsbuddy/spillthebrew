@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Morning Brew Daily — Transcript Explorer</title>
+<title>Morning Brew Daily - Transcript Explorer</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 <style>
   :root { --bg:#f6f7f4; --card:#fff; --ink:#1a1a1a; --muted:#6b7280; --line:#e5e7eb; --brew:#fdb714; --ink2:#111; }
@@ -36,8 +36,8 @@
 </head>
 <body>
 <header>
-  <h1><b>Morning Brew Daily</b> — Transcript Explorer</h1>
-  <div class="sub" id="meta">loading…</div>
+  <h1><b>Morning Brew Daily</b> - Transcript Explorer</h1>
+  <div class="sub" id="meta">loading...</div>
 </header>
 <nav>
   <button data-tab="search" class="on">Search</button>
@@ -46,7 +46,7 @@
 </nav>
 <main>
   <section class="panel on" id="search">
-    <input class="q" id="sq" placeholder="Search every episode… (e.g. nvidia, interest rates, tariffs)">
+    <input class="q" id="sq" placeholder="Search every episode... (e.g. nvidia, interest rates, tariffs)">
     <div class="muted" style="font-size:13px;margin-top:6px">Try: <span class="chip" data-s="nvidia">nvidia</span><span class="chip" data-s="openai">openai</span><span class="chip" data-s="tariffs">tariffs</span><span class="chip" data-s="recession">recession</span></div>
     <div id="sresults"></div>
   </section>
@@ -56,12 +56,12 @@
       <input class="q" id="tq" style="flex:1;min-width:240px" placeholder="Terms to chart, comma-separated (e.g. openai, nvidia, tariffs)">
       <button class="go" id="tgo">Chart</button>
     </div>
-    <div class="muted" style="font-size:13px;margin-top:6px">Mentions per month. <span class="chip" data-t="openai, nvidia, google">AI trio</span><span class="chip" data-t="tariffs, inflation, recession">macro</span><span class="chip" data-t="bitcoin, ethereum">crypto</span></div>
+    <div class="muted" style="font-size:13px;margin-top:6px">Mentions per month. <span class="chip" data-t="openai, nvidia, google">big tech</span><span class="chip" data-t="tariffs, inflation, recession">macro</span><span class="chip" data-t="bitcoin, ethereum">crypto</span></div>
     <canvas id="chart" height="110" style="margin-top:14px"></canvas>
   </section>
 
   <section class="panel" id="browse">
-    <input class="q" id="bq" placeholder="Filter episodes by title…">
+    <input class="q" id="bq" placeholder="Filter episodes by title...">
     <div id="blist"></div>
   </section>
 </main>
@@ -77,7 +77,7 @@ Promise.all([
 ]).then(([eps, idx]) => {
   EP = eps; IDX = idx;
   const months = new Set(eps.map(e=>e.date.slice(0,7)));
-  $("#meta").textContent = `${eps.length} episodes · ${eps[0]?.date||"—"} to ${eps[eps.length-1]?.date||"—"} · ${Object.keys(idx).length.toLocaleString()} indexed terms`;
+  $("#meta").textContent = `${eps.length} episodes · ${eps[0]?.date||"-"} to ${eps[eps.length-1]?.date||"-"} · ${Object.keys(idx).length.toLocaleString()} indexed terms`;
   renderBrowse("");
 }).catch(e => $("#meta").textContent = "Could not load data. Run build_site.py and serve over http.");
 
@@ -104,17 +104,17 @@ function doSearch(q) {
     cand = cand === null ? ids : new Set([...cand].filter(x=>ids.has(x)));
   }
   const ids = [...(cand||new Set())].sort((a,b)=> (score(b,toks)-score(a,toks)));
-  if (!ids.length) { box.innerHTML = `<p class="muted">No episodes mention “${esc(q)}”.</p>`; return; }
-  box.innerHTML = `<p class="muted">${ids.length} episode(s) mention “${esc(q)}”. Click one to see it in context.</p>`;
+  if (!ids.length) { box.innerHTML = `<p class="muted">No episodes mention "${esc(q)}".</p>`; return; }
+  box.innerHTML = `<p class="muted">${ids.length} episode(s) mention "${esc(q)}". Click one to see it in context.</p>`;
   ids.slice(0, 60).forEach(i => {
     const ep = EP[i]; const card = document.createElement("div"); card.className = "card";
-    card.innerHTML = `<div class="ep-title">${esc(ep.title)}</div><div class="date">${ep.date} · ${total(i,toks)} mentions</div><div class="snip muted">loading context…</div>`;
+    card.innerHTML = `<div class="ep-title">${esc(ep.title)}</div><div class="date">${ep.date} · ${total(i,toks)} mentions</div><div class="snip muted">loading context...</div>`;
     box.appendChild(card);
     fetch(ep.txt).then(r=>r.text()).then(txt => {
       const re = new RegExp("(.{0,70})(" + toks.map(escRe).join("|") + ")(.{0,70})", "i");
       const m = txt.match(re);
       card.querySelector(".snip").innerHTML = m
-        ? "…" + esc(m[1]) + "<mark>" + esc(m[2]) + "</mark>" + esc(m[3]) + "…"
+        ? "..." + esc(m[1]) + "<mark>" + esc(m[2]) + "</mark>" + esc(m[3]) + "..."
         : "(match in episode)";
       card.querySelector(".snip").classList.remove("muted");
       card.style.cursor = "pointer";
@@ -170,7 +170,7 @@ function openReader(ep, hl) {
   box.innerHTML = `<button class="chip" onclick="renderBrowse('')">← back to list</button>
     <div class="card"><div class="ep-title">${esc(ep.title)}</div><div class="date">${ep.date}</div>
     ${ep.summary ? "<div class='snip'>"+esc(ep.summary)+"</div>" : ""}
-    <div id="reader" class="load">loading transcript…</div></div>`;
+    <div id="reader" class="load">loading transcript...</div></div>`;
   fetch(ep.txt).then(r=>r.text()).then(txt => {
     let html = esc(txt);
     if (hl) hl.split(/\s+/).forEach(t => { if(t) html = html.replace(new RegExp("("+escRe(t)+")","ig"), "<mark>$1</mark>"); });

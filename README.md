@@ -4,7 +4,7 @@ Make a podcast's whole back catalogue searchable. Pull every episode from the sh
 transcribe the audio locally, and explore it in a small web app with full-text search, mention
 trends over time, and short per-episode recaps.
 
-Works with any podcast — point `fetch_feed.py` at an RSS feed. Built and tested against
+Works with any podcast - point `fetch_feed.py` at an RSS feed. Built and tested against
 Morning Brew Daily.
 
 Content note: transcripts are derivative works of copyrighted episodes. Keep them for your own
@@ -13,12 +13,12 @@ the `.gitignore` keeps audio, transcripts, summaries, and the built data out of 
 
 ## What's here
 
-- `fetch_feed.py` — RSS feed to `data/episodes.json`
-- `transcribe.py` — download audio, transcribe with whisper.cpp, write `transcripts/*.txt`. Resumable.
-- `summarize.py` — optional per-episode recaps via AWS Bedrock. Resumable.
-- `build_site.py` — turn transcripts and summaries into the site's data (metadata + a word index)
-- `search.py`, `trends.py` — command-line search and trend charts
-- `site/` — the web app: Search, Trends, and a Browse tab with a transcript reader
+- `fetch_feed.py` - RSS feed to `data/episodes.json`
+- `transcribe.py` - download audio, transcribe with whisper.cpp, write `transcripts/*.txt`. Resumable.
+- `summarize.py` - optional per-episode recaps via AWS Bedrock. Resumable.
+- `build_site.py` - turn transcripts and summaries into the site's data (metadata + a word index)
+- `search.py`, `trends.py` - command-line search and trend charts
+- `site/` - the web app: Search, Trends, and a Browse tab with a transcript reader
 
 ## Setup (macOS)
 
