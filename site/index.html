@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Morning Brew Daily — Transcript Explorer</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<style>
+  :root { --bg:#f6f7f4; --card:#fff; --ink:#1a1a1a; --muted:#6b7280; --line:#e5e7eb; --brew:#fdb714; --ink2:#111; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:var(--ink2); color:#fff; padding:16px 20px; }
+  header h1 { margin:0; font-size:20px; } header h1 b { color:var(--brew); }
+  header .sub { color:#cbd0d6; font-size:13px; margin-top:2px; }
+  nav { display:flex; gap:4px; padding:0 20px; background:var(--ink2); }
+  nav button { font:inherit; font-size:14px; color:#cbd0d6; background:none; border:none; padding:10px 14px; cursor:pointer; border-bottom:3px solid transparent; }
+  nav button.on { color:#fff; border-color:var(--brew); font-weight:600; }
+  main { max-width:1000px; margin:0 auto; padding:18px 20px 60px; }
+  .panel { display:none; } .panel.on { display:block; }
+  input, textarea { font:inherit; }
+  .q { width:100%; padding:11px 13px; border:1px solid var(--line); border-radius:10px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:10px 0; }
+  .ep-title { font-weight:600; } .date { color:var(--muted); font-size:13px; }
+  mark { background:var(--brew); padding:0 2px; border-radius:3px; }
+  .snip { color:#333; font-size:14px; margin:4px 0; }
+  .muted { color:var(--muted); } .big { font-size:26px; font-weight:700; }
+  .stats { display:flex; gap:22px; flex-wrap:wrap; margin:6px 0 14px; }
+  .chip { display:inline-block; background:#fff; border:1px solid var(--line); border-radius:999px; padding:4px 10px; margin:3px 4px 3px 0; font-size:13px; cursor:pointer; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  button.go { background:var(--brew); border:none; border-radius:9px; padding:9px 14px; font-weight:600; cursor:pointer; }
+  #reader { white-space:pre-wrap; font-size:14px; line-height:1.6; max-height:60vh; overflow:auto; border:1px solid var(--line); border-radius:10px; padding:14px; background:#fff; }
+  a { color:#1d4ed8; text-decoration:none; } a:hover { text-decoration:underline; }
+  .load { color:var(--muted); padding:20px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1><b>Morning Brew Daily</b> — Transcript Explorer</h1>
+  <div class="sub" id="meta">loading…</div>
+</header>
+<nav>
+  <button data-tab="search" class="on">Search</button>
+  <button data-tab="trends">Trends</button>
+  <button data-tab="browse">Browse</button>
+</nav>
+<main>
+  <section class="panel on" id="search">
+    <input class="q" id="sq" placeholder="Search every episode… (e.g. nvidia, interest rates, tariffs)">
+    <div class="muted" style="font-size:13px;margin-top:6px">Try: <span class="chip" data-s="nvidia">nvidia</span><span class="chip" data-s="openai">openai</span><span class="chip" data-s="tariffs">tariffs</span><span class="chip" data-s="recession">recession</span></div>
+    <div id="sresults"></div>
+  </section>
+
+  <section class="panel" id="trends">
+    <div class="row">
+      <input class="q" id="tq" style="flex:1;min-width:240px" placeholder="Terms to chart, comma-separated (e.g. openai, nvidia, tariffs)">
+      <button class="go" id="tgo">Chart</button>
+    </div>
+    <div class="muted" style="font-size:13px;margin-top:6px">Mentions per month. <span class="chip" data-t="openai, nvidia, google">AI trio</span><span class="chip" data-t="tariffs, inflation, recession">macro</span><span class="chip" data-t="bitcoin, ethereum">crypto</span></div>
+    <canvas id="chart" height="110" style="margin-top:14px"></canvas>
+  </section>
+
+  <section class="panel" id="browse">
+    <input class="q" id="bq" placeholder="Filter episodes by title…">
+    <div id="blist"></div>
+  </section>
+</main>
+
+<script>
+let EP = [], IDX = {};
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+Promise.all([
+  fetch("data/episodes.json").then(r=>r.json()),
+  fetch("data/index.json").then(r=>r.json()),
+]).then(([eps, idx]) => {
+  EP = eps; IDX = idx;
+  const months = new Set(eps.map(e=>e.date.slice(0,7)));
+  $("#meta").textContent = `${eps.length} episodes · ${eps[0]?.date||"—"} to ${eps[eps.length-1]?.date||"—"} · ${Object.keys(idx).length.toLocaleString()} indexed terms`;
+  renderBrowse("");
+}).catch(e => $("#meta").textContent = "Could not load data. Run build_site.py and serve over http.");
+
+// tabs
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on", x===b));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on", p.id===b.dataset.tab));
+});
+
+// ---- Search (metadata + summary instant; snippets lazy-loaded from the episode text) ----
+let stimer;
+$("#sq").addEventListener("input", e => { clearTimeout(stimer); stimer = setTimeout(()=>doSearch(e.target.value), 180); });
+document.querySelectorAll("[data-s]").forEach(c => c.onclick = () => { $("#sq").value = c.dataset.s; doSearch(c.dataset.s); });
+
+function doSearch(q) {
+  q = q.trim().toLowerCase(); const box = $("#sresults"); box.innerHTML = "";
+  if (q.length < 2) return;
+  const toks = q.split(/\s+/);
+  // episodes containing ALL query tokens (via the inverted index), ranked by total count
+  let cand = null;
+  for (const t of toks) {
+    const post = IDX[t]; if (!post) { cand = {}; break; }
+    const ids = new Set(Object.keys(post).map(Number));
+    cand = cand === null ? ids : new Set([...cand].filter(x=>ids.has(x)));
+  }
+  const ids = [...(cand||new Set())].sort((a,b)=> (score(b,toks)-score(a,toks)));
+  if (!ids.length) { box.innerHTML = `<p class="muted">No episodes mention “${esc(q)}”.</p>`; return; }
+  box.innerHTML = `<p class="muted">${ids.length} episode(s) mention “${esc(q)}”. Click one to see it in context.</p>`;
+  ids.slice(0, 60).forEach(i => {
+    const ep = EP[i]; const card = document.createElement("div"); card.className = "card";
+    card.innerHTML = `<div class="ep-title">${esc(ep.title)}</div><div class="date">${ep.date} · ${total(i,toks)} mentions</div><div class="snip muted">loading context…</div>`;
+    box.appendChild(card);
+    fetch(ep.txt).then(r=>r.text()).then(txt => {
+      const re = new RegExp("(.{0,70})(" + toks.map(escRe).join("|") + ")(.{0,70})", "i");
+      const m = txt.match(re);
+      card.querySelector(".snip").innerHTML = m
+        ? "…" + esc(m[1]) + "<mark>" + esc(m[2]) + "</mark>" + esc(m[3]) + "…"
+        : "(match in episode)";
+      card.querySelector(".snip").classList.remove("muted");
+      card.style.cursor = "pointer";
+      card.onclick = () => openReader(ep, q);
+    });
+  });
+}
+const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+const total = (i,toks) => toks.reduce((s,t)=> s + ((IDX[t]&&IDX[t][i])||0), 0);
+const score = total;
+
+// ---- Trends ----
+let chart;
+$("#tgo").onclick = () => drawTrend($("#tq").value);
+$("#tq").addEventListener("keydown", e => { if (e.key==="Enter") drawTrend(e.target.value); });
+document.querySelectorAll("[data-t]").forEach(c => c.onclick = () => { $("#tq").value = c.dataset.t; drawTrend(c.dataset.t); });
+
+function drawTrend(raw) {
+  const terms = raw.split(",").map(s=>s.trim().toLowerCase()).filter(Boolean);
+  if (!terms.length) return;
+  const months = [...new Set(EP.map(e=>e.date.slice(0,7)))].sort();
+  const colors = ["#fdb714","#1d4ed8","#16a34a","#db2777","#7c3aed","#0891b2"];
+  const sets = terms.map((t,k) => {
+    const per = Object.fromEntries(months.map(m=>[m,0]));
+    const post = IDX[t] || {};
+    for (const [i,c] of Object.entries(post)) per[EP[i].date.slice(0,7)] += c;
+    return { label:t, data: months.map(m=>per[m]), borderColor:colors[k%6], backgroundColor:colors[k%6], tension:.25, borderWidth:2, pointRadius:2 };
+  });
+  if (chart) chart.destroy();
+  chart = new Chart($("#chart"), { type:"line",
+    data:{ labels:months, datasets:sets },
+    options:{ responsive:true, plugins:{ legend:{position:"top"}, title:{display:true,text:"Mentions per month"} },
+              scales:{ y:{ beginAtZero:true, title:{display:true,text:"mentions"} } } } });
+}
+
+// ---- Browse + reader ----
+let btimer;
+$("#bq").addEventListener("input", e => { clearTimeout(btimer); btimer=setTimeout(()=>renderBrowse(e.target.value), 150); });
+function renderBrowse(f) {
+  f = f.toLowerCase(); const box = $("#blist"); box.innerHTML = "";
+  EP.slice().reverse().filter(e=>!f||e.title.toLowerCase().includes(f)).slice(0,200).forEach(ep => {
+    const card = document.createElement("div"); card.className="card"; card.style.cursor="pointer";
+    const sum = ep.summary ? esc(ep.summary.split("\n").filter(Boolean)[0]||"").slice(0,180) : "<span class='muted'>no summary yet</span>";
+    card.innerHTML = `<div class="ep-title">${esc(ep.title)}</div><div class="date">${ep.date} · ${ep.words.toLocaleString()} words</div><div class="snip">${sum}</div>`;
+    card.onclick = () => openReader(ep, "");
+    box.appendChild(card);
+  });
+}
+function openReader(ep, hl) {
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on", x.dataset.tab==="browse"));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on", p.id==="browse"));
+  const box = $("#blist");
+  box.innerHTML = `<button class="chip" onclick="renderBrowse('')">← back to list</button>
+    <div class="card"><div class="ep-title">${esc(ep.title)}</div><div class="date">${ep.date}</div>
+    ${ep.summary ? "<div class='snip'>"+esc(ep.summary)+"</div>" : ""}
+    <div id="reader" class="load">loading transcript…</div></div>`;
+  fetch(ep.txt).then(r=>r.text()).then(txt => {
+    let html = esc(txt);
+    if (hl) hl.split(/\s+/).forEach(t => { if(t) html = html.replace(new RegExp("("+escRe(t)+")","ig"), "<mark>$1</mark>"); });
+    const r = $("#reader"); r.classList.remove("load"); r.innerHTML = html;
+    const m = r.querySelector("mark"); if (m) m.scrollIntoView({block:"center"});
+  });
+}
+</script>
+</body>
+</html>

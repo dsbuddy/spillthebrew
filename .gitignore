@@ -1,0 +1,13 @@
+# Never commit: large models, virtualenv, or any podcast content (copyright).
+.venv/
+models/
+audio/
+transcripts/
+summaries/
+site/data/
+charts/
+data/*.json
+data/*.log
+__pycache__/
+*.pyc
+.DS_Store
