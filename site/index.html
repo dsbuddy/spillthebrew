@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Spill the Brew - Morning Brew Daily, fully searchable</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231C7FF2'/%3E%3Ctext x='50' y='52' font-size='62' text-anchor='middle' dominant-baseline='central'%3E%E2%98%95%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=Azeret+Mono:wght@500;600;700&display=swap" rel="stylesheet">
@@ -131,6 +132,36 @@
   a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
   footer { padding:34px 0 56px; color:var(--muted); font-size:13px; }
   footer .line { border-top:3px solid var(--ink); padding-top:16px; max-width:70ch; }
+
+  /* pills (filters / toggles) */
+  .pill { display:inline-flex; align-items:center; border:1.5px solid var(--line); background:#fff; color:var(--muted);
+          border-radius:999px; padding:6px 14px; font:700 13px/1 var(--sans); cursor:pointer; transition:.12s; }
+  .pill:hover { border-color:var(--blue); color:var(--ink); }
+  .pill.on { background:var(--ink); border-color:var(--ink); color:#fff; }
+  .subhead { font:700 18px/1.2 var(--head); margin:26px 0 6px; }
+
+  /* new on the radar */
+  .radar { display:flex; flex-wrap:wrap; gap:9px; }
+  .radar .r { background:#fff; border:1px solid var(--line); border-radius:12px; padding:9px 13px; cursor:pointer; box-shadow:var(--shadow); }
+  .radar .r:hover { border-color:var(--blue); }
+  .radar .r b { font:700 14.5px/1 var(--sans); }
+  .radar .r span { display:block; font:600 11px/1.3 var(--mono); color:var(--muted); margin-top:4px; text-transform:uppercase; letter-spacing:.05em; }
+
+  /* compare */
+  .vs { font:800 14px/1 var(--mono); color:var(--muted); align-self:center; }
+  .cmp { display:grid; grid-template-columns:1fr auto 1fr; gap:14px; align-items:center; margin:16px 0; }
+  .cmp .side { background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; box-shadow:var(--shadow); text-align:center; }
+  .cmp .side.win { border-color:var(--blue); box-shadow:0 0 0 2px rgba(28,127,242,.25),var(--shadow); }
+  .cmp .side .t { font:700 16px/1.1 var(--head); }
+  .cmp .side .big { font:800 34px/1 var(--head); margin-top:8px; }
+  .cmp .side .lbl { font:600 11px/1 var(--mono); color:var(--muted); text-transform:uppercase; letter-spacing:.07em; margin-top:6px; }
+  .cmp .mid { font:800 13px/1 var(--mono); color:var(--muted); }
+  .cmp .side .crown { color:var(--blue); font:700 11px/1 var(--mono); margin-top:8px; text-transform:uppercase; letter-spacing:.06em; }
+
+  /* topic tags on episode cards */
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:11px; }
+  .tag { background:var(--blue-l); color:var(--blue-d); border:none; border-radius:999px; padding:3px 10px; font:700 11.5px/1.4 var(--mono); cursor:pointer; }
+  .tag:hover { background:var(--blue); color:#fff; }
 </style>
 </head>
 <body data-palette="#155dfc,#dd7400,#009767,#e40014,#6a4ce2,#ee7fac">
@@ -160,6 +191,7 @@
   <a href="#board" class="on">Big board</a>
   <a href="#cadence">Cadence</a>
   <a href="#movers">Trending</a>
+  <a href="#compare">Head to head</a>
   <a href="#trends">Chart it</a>
   <a href="#search">Search</a>
   <a href="#episodes">Episodes</a>
@@ -170,13 +202,19 @@
     <div class="eyebrow">What the Brew talks about</div>
     <h2 class="sec">The big board</h2>
     <p class="sec-sub">Most-mentioned companies, people, and topics across every transcribed episode. Click any bar to read the context.</p>
+    <div class="hint" id="boardCats" style="margin-bottom:16px">
+      <span class="pill on" data-cat="All">All</span><span class="pill" data-cat="Companies">Companies</span><span class="pill" data-cat="Macro">Macro</span><span class="pill" data-cat="Crypto">Crypto</span>
+    </div>
     <div class="board" id="boardList"></div>
   </section>
 
   <section class="block" id="cadence">
     <div class="eyebrow">Publishing rhythm</div>
     <h2 class="sec">How often the Brew drops</h2>
-    <p class="sec-sub">Episodes transcribed per month.</p>
+    <p class="sec-sub">How much the Brew is putting out, month by month.</p>
+    <div class="hint" id="pulseToggle" style="margin-bottom:4px">
+      <span class="pill on" data-mode="count">Episodes per month</span><span class="pill" data-mode="words">Avg length (words)</span>
+    </div>
     <div class="chart-card"><canvas id="pulse" height="90"></canvas></div>
   </section>
 
@@ -185,6 +223,23 @@
     <h2 class="sec">Trending this month</h2>
     <p class="sec-sub">Biggest swings in mentions from the previous month.</p>
     <div class="movers" id="moversList"></div>
+    <h3 class="subhead">New on the radar</h3>
+    <p class="sec-sub" style="margin-top:-6px">Topics the Brew started talking about most recently.</p>
+    <div class="radar" id="radarList"></div>
+  </section>
+
+  <section class="block" id="compare">
+    <div class="eyebrow">Head to head</div>
+    <h2 class="sec">Topic showdown</h2>
+    <p class="sec-sub">Pick two topics and see who gets more airtime.</p>
+    <div class="row" style="margin-top:4px">
+      <input class="q" id="c1" style="flex:1;min-width:140px" placeholder="First topic (e.g. nvidia)">
+      <span class="vs">vs</span>
+      <input class="q" id="c2" style="flex:1;min-width:140px" placeholder="Second topic (e.g. tesla)">
+      <button class="go" id="cgo">Compare</button>
+    </div>
+    <div class="hint"><span class="chip" data-c="nvidia|tesla">nvidia vs tesla</span><span class="chip" data-c="openai|google">openai vs google</span><span class="chip" data-c="inflation|tariffs">inflation vs tariffs</span></div>
+    <div id="cmpOut"></div>
   </section>
 
   <section class="block" id="trends">
@@ -196,7 +251,11 @@
       <button class="go" id="tgo">Chart it</button>
     </div>
     <div class="hint"><span class="chip" data-t="openai, nvidia, google">big tech</span><span class="chip" data-t="tariffs, inflation, recession">macro</span><span class="chip" data-t="bitcoin, ethereum">crypto</span></div>
+    <div class="hint" id="trendMode" style="margin-top:2px">
+      <span class="pill on" data-tm="count">Raw mentions</span><span class="pill" data-tm="share">Share of voice</span>
+    </div>
     <div class="chart-card"><canvas id="chart" height="118"></canvas></div>
+    <div id="topEps"></div>
   </section>
 
   <section class="block" id="search">
@@ -235,8 +294,14 @@ const shortMo = ym => { const [y,m] = ym.split("-"); return MON[+m-1]+" '"+y.sli
 const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 
 // curated single-token watchlist (index keys are single tokens)
-const WATCH = ["nvidia","openai","apple","google","amazon","microsoft","meta","tesla","spacex","disney","netflix","starbucks",
-  "tariffs","inflation","recession","fed","earnings","layoffs","jobs","oil","housing","bitcoin","ethereum","crypto"];
+const CATS = {
+  Companies:["nvidia","openai","apple","google","amazon","microsoft","meta","tesla","spacex","disney","netflix","starbucks"],
+  Macro:["tariffs","inflation","recession","fed","earnings","layoffs","jobs","oil","housing"],
+  Crypto:["bitcoin","ethereum","crypto"],
+};
+const WATCH = [...CATS.Companies, ...CATS.Macro, ...CATS.Crypto];
+const firstSeen = term => { const post = IDX[term.toLowerCase()]||{}; const ds = Object.keys(post).map(i=>EP[i].date); return ds.length ? ds.sort()[0] : null; };
+const topicTags = i => WATCH.map(w=>({w, n:(IDX[w]||{})[i]||0})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n).slice(0,5).map(x=>x.w);
 
 const seriesFor = term => { const per = Object.fromEntries(MONTHS.map(m=>[m,0])); const post = IDX[term.toLowerCase()]||{};
   for (const [i,c] of Object.entries(post)) { const m = EP[i].date.slice(0,7); if (m in per) per[m]+=c; } return per; };
@@ -263,12 +328,20 @@ Promise.all([
   EP = eps; IDX = idx;
   MONTHS = [...new Set(eps.map(e=>e.date.slice(0,7)))].sort();
   const words = eps.reduce((s,e)=>s+(e.words||0),0);
-  $("#t-eps").textContent = fmt(eps.length);
+  countUp($("#t-eps"), eps.length, fmt);
   $("#t-range").textContent = eps.length ? shortMo(eps[0].date.slice(0,7))+" – "+shortMo(eps[eps.length-1].date.slice(0,7)) : "-";
-  $("#t-words").textContent = words>=1e6 ? (words/1e6).toFixed(1)+"M" : fmt(words);
-  $("#t-terms").textContent = fmt(Object.keys(idx).length);
-  renderBoard(); drawPulse(); renderMovers(); renderBrowse(""); drawTrend("openai, nvidia, tariffs");
+  countUp($("#t-words"), words, v => v>=1e6 ? (v/1e6).toFixed(1)+"M" : fmt(v));
+  countUp($("#t-terms"), Object.keys(idx).length, fmt);
+  renderBoard(); drawPulse(); renderMovers(); renderRadar(); renderCompare("nvidia","tesla"); renderBrowse(""); drawTrend("openai, nvidia, tariffs");
 }).catch(() => { $("#board").innerHTML = '<div class="empty"><div class="big">&#9888;</div>Could not load data. Build the site and serve it over http.</div>'; });
+
+// count-up animation
+function countUp(el, target, fmtFn) {
+  if (!el) return; const dur = 900, t0 = performance.now();
+  const step = now => { const p = Math.min(1, (now-t0)/dur); const e = 1-Math.pow(1-p,3);
+    el.textContent = fmtFn(Math.round(target*e)); if (p<1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
 
 // section scrollspy
 const navLinks = [...document.querySelectorAll("nav a")];
@@ -278,8 +351,14 @@ const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersectin
 document.querySelectorAll("section.block").forEach(s => spy.observe(s));
 
 // ---- Big board ----
+let boardCat = "All";
+document.querySelectorAll("#boardCats .pill").forEach(p => p.onclick = () => {
+  document.querySelectorAll("#boardCats .pill").forEach(x=>x.classList.toggle("on", x===p));
+  boardCat = p.dataset.cat; renderBoard();
+});
 function renderBoard() {
-  const ranked = WATCH.map(t=>({t, n:totalFor(t)})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n).slice(0,12);
+  const pool = boardCat==="All" ? WATCH : CATS[boardCat];
+  const ranked = pool.map(t=>({t, n:totalFor(t)})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n).slice(0,12);
   const box = $("#boardList");
   if (!ranked.length) { box.innerHTML = '<div class="empty">No mentions indexed yet.</div>'; return; }
   const max = ranked[0].n;
@@ -311,41 +390,111 @@ function renderMovers() {
   });
 }
 
-// ---- Cadence (episodes per month) ----
-let pulse;
+// ---- New on the radar (debuts) ----
+function renderRadar() {
+  const box = $("#radarList");
+  const seen = WATCH.map(t => ({ t, d: firstSeen(t) })).filter(x => x.d);
+  seen.sort((a,b) => b.d.localeCompare(a.d));
+  const rows = seen.slice(0, 8);
+  if (!rows.length) { box.innerHTML = '<div class="empty" style="padding:16px">Nothing on the radar yet.</div>'; return; }
+  box.innerHTML = "";
+  rows.forEach(r => { const el = document.createElement("div"); el.className = "r";
+    el.innerHTML = `<b>${r.t}</b><span>First heard ${bigDate(r.d)}</span>`;
+    el.onclick = () => drawTrend(r.t); box.appendChild(el); });
+}
+
+// ---- Cadence ----
+let pulse, pulseMode = "count";
+document.querySelectorAll("#pulseToggle .pill").forEach(p => p.onclick = () => {
+  document.querySelectorAll("#pulseToggle .pill").forEach(x=>x.classList.toggle("on", x===p));
+  pulseMode = p.dataset.mode; drawPulse();
+});
 function drawPulse() {
-  const per = Object.fromEntries(MONTHS.map(m=>[m,0]));
-  EP.forEach(e => { const m = e.date.slice(0,7); if (m in per) per[m]++; });
+  const words = pulseMode === "words";
+  const cnt = Object.fromEntries(MONTHS.map(m=>[m,0])), wrd = Object.fromEntries(MONTHS.map(m=>[m,0]));
+  EP.forEach(e => { const m = e.date.slice(0,7); if (m in cnt) { cnt[m]++; wrd[m]+=(e.words||0); } });
+  const data = MONTHS.map(m => words ? Math.round((wrd[m]/(cnt[m]||1))) : cnt[m]);
   if (pulse) pulse.destroy();
   pulse = new Chart($("#pulse"), { type:"bar",
-    data:{ labels:MONTHS.map(shortMo), datasets:[{ data:MONTHS.map(m=>per[m]), backgroundColor:"#1C7FF2", borderRadius:5, maxBarThickness:46 }] },
-    options:{ responsive:true, maintainAspectRatio:true,
+    data:{ labels:MONTHS.map(shortMo), datasets:[{ data, backgroundColor:"#1C7FF2", borderRadius:5, maxBarThickness:46 }] },
+    options:{ responsive:true, maintainAspectRatio:true, animation:{ duration:700 },
       plugins:{ legend:{ display:false }, tooltip:{ backgroundColor:"#231F20", padding:11, cornerRadius:9, displayColors:false,
-        callbacks:{ label:c=>c.parsed.y+" episode"+(c.parsed.y!==1?"s":"") }, titleFont:{family:"Inter"}, bodyFont:{family:"Inter"} } },
+        callbacks:{ label:c=> words ? fmt(c.parsed.y)+" words/episode" : c.parsed.y+" episode"+(c.parsed.y!==1?"s":"") }, titleFont:{family:"Inter"}, bodyFont:{family:"Inter"} } },
       scales:{ x:{ grid:{ display:false }, ticks:{ color:"#5B6670", maxRotation:0, autoSkipPadding:14, font:{family:"Azeret Mono",size:11} } },
         y:{ beginAtZero:true, grid:{ color:"#EFEDE6" }, border:{ display:false }, ticks:{ color:"#5B6670", precision:0, font:{family:"Azeret Mono",size:11} } } } } });
 }
 
+// ---- Head to head ----
+let cmpChart;
+$("#cgo").onclick = () => renderCompare($("#c1").value.trim(), $("#c2").value.trim());
+document.querySelectorAll("[data-c]").forEach(c => c.onclick = () => { const [a,b]=c.dataset.c.split("|"); $("#c1").value=a; $("#c2").value=b; renderCompare(a,b); });
+function renderCompare(a, b) {
+  a=(a||"").toLowerCase(); b=(b||"").toLowerCase(); const out = $("#cmpOut");
+  if (!a || !b) { out.innerHTML = ""; return; }
+  const na = totalFor(a), nb = totalFor(b);
+  if (!na && !nb) { out.innerHTML = `<div class="empty" style="padding:20px">Neither &ldquo;${esc(a)}&rdquo; nor &ldquo;${esc(b)}&rdquo; shows up yet.</div>`; return; }
+  const aw = na>=nb, lead = na===nb ? "Tied" : (aw?a:b)+" leads by "+Math.abs(na-nb);
+  out.innerHTML = `<div class="cmp">
+    <div class="side ${na>=nb&&na!==nb?"win":""}"><div class="t">${esc(a)}</div><div class="big">${fmt(na)}</div><div class="lbl">mentions</div>${na>nb?'<div class="crown">&#9733; more airtime</div>':''}</div>
+    <div class="mid">vs</div>
+    <div class="side ${nb>na?"win":""}"><div class="t">${esc(b)}</div><div class="big">${fmt(nb)}</div><div class="lbl">mentions</div>${nb>na?'<div class="crown">&#9733; more airtime</div>':''}</div>
+  </div><p class="count" style="text-align:center">${esc(lead)}</p><div class="chart-card"><canvas id="cmpChart" height="120"></canvas></div>`;
+  const sa = seriesFor(a), sb = seriesFor(b);
+  if (cmpChart) cmpChart.destroy();
+  cmpChart = new Chart($("#cmpChart"), { type:"line",
+    data:{ labels:MONTHS.map(shortMo), datasets:[
+      { label:a, data:MONTHS.map(m=>sa[m]), borderColor:"#1C7FF2", backgroundColor:"#1C7FF2", tension:.3, borderWidth:2, pointRadius:2.5 },
+      { label:b, data:MONTHS.map(m=>sb[m]), borderColor:"#DD7400", backgroundColor:"#DD7400", tension:.3, borderWidth:2, pointRadius:2.5 } ] },
+    options:{ responsive:true, maintainAspectRatio:true, interaction:{ mode:"index", intersect:false },
+      plugins:{ legend:{ position:"top", align:"start", labels:{ boxWidth:10, boxHeight:10, usePointStyle:true, font:{family:"Inter",size:13,weight:"600"} } },
+        tooltip:{ backgroundColor:"#231F20", padding:11, cornerRadius:9 } },
+      scales:{ x:{ grid:{ display:false }, ticks:{ color:"#5B6670", font:{family:"Azeret Mono",size:11} } },
+        y:{ beginAtZero:true, grid:{ color:"#EFEDE6" }, border:{ display:false }, ticks:{ color:"#5B6670", precision:0, font:{family:"Azeret Mono",size:11} } } } } });
+}
+
 // ---- Trends ----
-let chart; const PAL = document.body.dataset.palette.split(",");
+let chart, trendMode = "count", trendTerms = ["openai","nvidia","tariffs"];
+const PAL = document.body.dataset.palette.split(",");
 $("#tgo").onclick = () => drawTrend($("#tq").value);
 $("#tq").addEventListener("keydown", e => { if (e.key==="Enter") drawTrend(e.target.value); });
 document.querySelectorAll("[data-t]").forEach(c => c.onclick = () => drawTrend(c.dataset.t));
+document.querySelectorAll("#trendMode .pill").forEach(p => p.onclick = () => {
+  document.querySelectorAll("#trendMode .pill").forEach(x=>x.classList.toggle("on", x===p));
+  trendMode = p.dataset.tm; drawTrend(trendTerms.join(", "));
+});
 function drawTrend(raw) {
   const terms = raw.split(",").map(s=>s.trim().toLowerCase()).filter(Boolean);
   if (!terms.length) return;
-  $("#tq").value = terms.join(", ");
-  const sets = terms.map((t,k) => { const per = seriesFor(t);
-    return { label:t, data: MONTHS.map(m=>per[m]), borderColor:PAL[k%PAL.length], backgroundColor:PAL[k%PAL.length], tension:.3, borderWidth:2, pointRadius:2.5, pointHoverRadius:5 }; });
+  trendTerms = terms; $("#tq").value = terms.join(", ");
+  const share = trendMode === "share";
+  const rawPer = terms.map(seriesFor);
+  const totById = MONTHS.map((m,mi) => rawPer.reduce((s,per)=> s+per[m], 0));
+  const sets = terms.map((t,k) => { const per = rawPer[k];
+    const data = MONTHS.map((m,mi) => share ? (totById[mi] ? +(per[m]/totById[mi]*100).toFixed(1) : 0) : per[m]);
+    return { label:t, data, borderColor:PAL[k%PAL.length], backgroundColor:PAL[k%PAL.length], tension:.3, borderWidth:2, pointRadius:2.5, pointHoverRadius:5 }; });
   if (chart) chart.destroy();
   chart = new Chart($("#chart"), { type:"line",
     data:{ labels:MONTHS.map(shortMo), datasets:sets },
-    options:{ responsive:true, maintainAspectRatio:true, interaction:{ mode:"index", intersect:false },
+    options:{ responsive:true, maintainAspectRatio:true, interaction:{ mode:"index", intersect:false }, animation:{ duration:650 },
       plugins:{ legend:{ position:"top", align:"start", labels:{ boxWidth:10, boxHeight:10, usePointStyle:true, font:{family:"Inter",size:13,weight:"600"} } },
-        tooltip:{ backgroundColor:"#231F20", padding:11, cornerRadius:9, titleFont:{family:"Inter",size:12}, bodyFont:{family:"Inter",size:13} } },
+        tooltip:{ backgroundColor:"#231F20", padding:11, cornerRadius:9, titleFont:{family:"Inter",size:12}, bodyFont:{family:"Inter",size:13},
+          callbacks: share ? { label:c=>` ${c.dataset.label}: ${c.parsed.y}%` } : {} } },
       scales:{ x:{ grid:{ display:false }, ticks:{ color:"#5B6670", maxRotation:0, autoSkipPadding:16, font:{family:"Azeret Mono",size:11} } },
-        y:{ beginAtZero:true, grid:{ color:"#EFEDE6" }, border:{ display:false }, ticks:{ color:"#5B6670", precision:0, font:{family:"Azeret Mono",size:11} }, title:{ display:true, text:"mentions", color:"#5B6670", font:{family:"Inter"} } } } } });
+        y:{ beginAtZero:true, max: share?100:undefined, grid:{ color:"#EFEDE6" }, border:{ display:false }, ticks:{ color:"#5B6670", precision:0, callback:v=>share?v+"%":v, font:{family:"Azeret Mono",size:11} }, title:{ display:true, text: share?"share of voice":"mentions", color:"#5B6670", font:{family:"Inter"} } } } } });
+  renderTopEps(terms);
 }
+function renderTopEps(terms) {
+  const box = $("#topEps");
+  if (terms.length !== 1) { box.innerHTML = ""; return; }
+  const t = terms[0], post = IDX[t]||{};
+  const top = Object.entries(post).map(([i,n])=>({i:+i,n})).sort((a,b)=>b.n-a.n).slice(0,3);
+  if (!top.length) { box.innerHTML = ""; return; }
+  box.innerHTML = `<h3 class="subhead">Most about &ldquo;${esc(t)}&rdquo;</h3>` +
+    top.map(({i,n}) => { const ep = EP[i];
+      return `<div class="card click" onclick='openReaderById(${i},${JSON.stringify(t)})'><div class="ep-title">${esc(ep.title)}</div><div class="date">${bigDate(ep.date)}<span class="badge">${n} mention${n>1?"s":""}</span></div></div>`;
+    }).join("");
+}
+function openReaderById(i, hl) { openReader(EP[i], hl); }
 
 // ---- Search ----
 let stimer;
@@ -386,11 +535,15 @@ function renderBrowse(f) {
   f = (f||"").toLowerCase(); const box = $("#blist"); box.innerHTML = "";
   const list = EP.slice().reverse().filter(e=>!f||e.title.toLowerCase().includes(f));
   if (!list.length) { box.innerHTML = '<div class="empty">No episodes match that title.</div>'; return; }
+  const idxOf = new Map(EP.map((e,i)=>[e,i]));
   list.slice(0,bShown).forEach(ep => {
     const card = document.createElement("div"); card.className="card click";
     const sum = ep.summary ? esc(ep.summary.split("\n").filter(Boolean)[0]||"").slice(0,180) : "<span class='muted'>recap still brewing</span>";
-    card.innerHTML = `<div class="ep-title">${esc(ep.title)}</div><div class="date">${bigDate(ep.date)}<span class="badge">${fmt(ep.words||0)} words</span></div><div class="snip">${sum}</div>`;
-    card.onclick = () => openReader(ep, ""); box.appendChild(card);
+    const tags = topicTags(idxOf.get(ep));
+    const tagHtml = tags.length ? `<div class="tags">${tags.map(t=>`<button class="tag" data-tag="${t}">${t}</button>`).join("")}</div>` : "";
+    card.innerHTML = `<div class="ep-title">${esc(ep.title)}</div><div class="date">${bigDate(ep.date)}<span class="badge">${fmt(ep.words||0)} words</span></div><div class="snip">${sum}</div>${tagHtml}`;
+    card.onclick = e => { const tg = e.target.closest(".tag"); if (tg) { e.stopPropagation(); runSearch(tg.dataset.tag); } else openReader(ep, ""); };
+    box.appendChild(card);
   });
   if (list.length > bShown) { const b = document.createElement("button"); b.className="more"; b.textContent = `Show more (${list.length-bShown} left)`;
     b.onclick = () => { bShown += 40; renderBrowse(f); }; box.appendChild(b); }
@@ -398,8 +551,11 @@ function renderBrowse(f) {
 
 // ---- Reader modal ----
 function openReader(ep, hl) {
+  const tags = topicTags(EP.indexOf(ep));
+  const tagHtml = tags.length ? `<div class="tags">${tags.map(t=>`<button class="tag" onclick='closeReader();runSearch(${JSON.stringify(t)})'>${t}</button>`).join("")}</div>` : "";
   $("#modalBody").innerHTML = `<div class="ep-title" style="font-size:22px">${esc(ep.title)}</div>
     <div class="date">${bigDate(ep.date)}<span class="badge">${fmt(ep.words||0)} words</span></div>
+    ${tagHtml}
     ${ep.summary ? "<div class='snip'>"+esc(ep.summary)+"</div>" : ""}
     <div id="reader" class="muted">loading transcript...</div>`;
   $("#ov").classList.add("on"); document.body.style.overflow="hidden";
