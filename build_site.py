@@ -19,7 +19,7 @@ STOP = set("the a an and or but of to in on at for with is are was were be been 
            "i me my our your so if then than too very just about into out up down over off "
            "have has had do does did will would can could should may might not no yes dont "
            "what when where who how why which there here all some any more most other another "
-           "also like get got going go one two three new now today day said say says see "
+           "also like get got going go one two three now today day said say says see "
            "really think know people thing things time lot want need make made making good "
            "big little come first last look right well back even much many kind sort stuff "
            "actually basically gonna wanna yeah okay ok guys brew morning daily episode show "
@@ -85,10 +85,21 @@ def main():
     #  - but NOT in more than 55% of episodes (that's boilerplate: intros, ad reads, catchphrases)
     n_eps = max(1, len(bases))
     ceiling = 0.55 * n_eps
-    ph_scored = [(ph, p, sum(p.values()), len(p)) for ph, p in phrase_idx.items()]
-    ph_scored = [x for x in ph_scored if x[2] >= 3 and 2 <= x[3] <= ceiling]
-    ph_scored.sort(key=lambda x: x[2], reverse=True)
-    top = {ph: p for ph, p, tot, eps in ph_scored[:300]}
+    cand = [(ph, p, sum(p.values()), len(p)) for ph, p in phrase_idx.items()]
+    cand = [x for x in cand if x[2] >= 3 and 2 <= x[3] <= ceiling]
+    # suppress fragments: drop a 2-word phrase that is mostly just part of a longer 3-word phrase
+    # (e.g. "street journal" inside "wall street journal", "york times" inside "new york times")
+    tot = {ph: t for ph, p, t, e in cand}
+    tris = [ph for ph in tot if ph.count(" ") == 2]
+    drop = set()
+    for ph in tot:
+        if ph.count(" ") == 1:
+            for t in tris:
+                if (t.startswith(ph + " ") or t.endswith(" " + ph)) and tot[t] >= 0.6 * tot[ph]:
+                    drop.add(ph); break
+    cand = [x for x in cand if x[0] not in drop]
+    cand.sort(key=lambda x: x[2], reverse=True)
+    top = {ph: p for ph, p, t, e in cand[:300]}
     (SITE / "phrases.json").write_text(json.dumps(top, separators=(",", ":")))
     print(f"episodes: {len(episodes)} | tokens: {len(lean)} | phrases: {len(top)} | "
           f"range: {episodes[0]['date'] if episodes else '-'} .. {episodes[-1]['date'] if episodes else '-'}")
