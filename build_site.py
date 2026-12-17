@@ -80,6 +80,22 @@ def main():
     # keep the index lean: drop ultra-rare tokens (likely transcription noise)
     lean = {t: p for t, p in index.items() if sum(p.values()) >= 2}
     (SITE / "index.json").write_text(json.dumps({t: p for t, p in lean.items()}, separators=(",", ":")))
+    # merge singular/plural and near-duplicate phrases ("data center"/"data centers",
+    # "billion dollars"/"billions dollars") into one, keeping the most common surface form.
+    def canon(ph):
+        return " ".join(w[:-1] if len(w) > 3 and w.endswith("s") else w for w in ph.split())
+    merged = collections.defaultdict(lambda: collections.defaultdict(int))
+    surface = collections.defaultdict(lambda: collections.defaultdict(int))
+    for ph, p in phrase_idx.items():
+        k = canon(ph)
+        for i, c in p.items():
+            merged[k][i] += c
+        surface[k][ph] += sum(p.values())
+    phrase_idx = {}
+    for k, p in merged.items():
+        disp = max(surface[k].items(), key=lambda kv: kv[1])[0]
+        phrase_idx[disp] = p
+
     # phrases: keep the strongest editorial phrases.
     #  - >=3 total mentions and in >=2 episodes (real, not a one-off)
     #  - but NOT in more than 55% of episodes (that's boilerplate: intros, ad reads, catchphrases)
