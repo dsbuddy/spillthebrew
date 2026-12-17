@@ -47,6 +47,12 @@
   .hero h1 { margin:0; font:900 46px/1.0 var(--head); letter-spacing:-.025em; max-width:15ch; }
   .hero h1 .hl { color:var(--brew); }
   .hero p { margin:16px 0 0; font-size:17.5px; font-weight:500; max-width:54ch; color:rgba(255,255,255,.92); }
+  .herosearch { display:flex; gap:10px; margin-top:24px; max-width:560px; }
+  .herosearch input { flex:1; min-width:0; padding:15px 17px; border:none; border-radius:13px; font:500 16px/1 var(--sans); outline:none; box-shadow:0 6px 18px rgba(0,0,0,.14); }
+  .herosearch input::placeholder { color:var(--faint); }
+  .herosearch button { border:none; border-radius:13px; padding:0 24px; background:var(--ink); color:#fff; font:800 16px/1 var(--sans); cursor:pointer; transition:.12s; }
+  .herosearch button:hover { background:#000; }
+  @media (max-width:640px){ .herosearch button{ padding:0 18px; } }
   @media (max-width:640px){ .hero h1{ font-size:32px; } }
 
   .tiles { display:grid; grid-template-columns:repeat(4,1fr); border-top:3px solid var(--ink); }
@@ -75,13 +81,17 @@
 
   /* big board */
   .board { display:grid; gap:11px; }
-  .bar-row { display:grid; grid-template-columns:140px 1fr 56px; align-items:center; gap:14px; cursor:pointer; }
+  .bar-row { display:grid; grid-template-columns:130px 1fr 66px 50px; align-items:center; gap:14px; cursor:pointer; }
   .bar-row .term { font:700 14.5px/1.2 var(--sans); text-align:right; }
   .bar-track { background:var(--line2); border-radius:7px; height:22px; overflow:hidden; }
   .bar-fill { height:100%; border-radius:7px; background:var(--accent); transition:width .5s cubic-bezier(.2,.7,.2,1); }
+  .bar-row .spark { width:66px; height:22px; display:block; }
   .bar-row .val { font:700 14px/1 var(--mono); color:var(--muted); text-align:left; }
   .bar-row:hover .term { text-decoration:underline; }
-  @media (max-width:560px){ .bar-row{ grid-template-columns:92px 1fr 44px; gap:9px; } }
+  .bar-row:hover .bar-fill { background:var(--blue-d); }
+  .skel { height:22px; border-radius:7px; background:linear-gradient(90deg,var(--line2) 25%,#f4f2ea 37%,var(--line2) 63%); background-size:400% 100%; animation:sh 1.3s ease infinite; }
+  @keyframes sh { 0%{background-position:100% 0;} 100%{background-position:0 0;} }
+  @media (max-width:560px){ .bar-row{ grid-template-columns:92px 1fr 44px; gap:9px; } .bar-row .spark{ display:none; } }
 
   .movers { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; }
   .mover { background:#fff; border:1px solid var(--line); border-radius:13px; padding:14px 15px; box-shadow:var(--shadow); cursor:pointer; }
@@ -133,6 +143,10 @@
 <section class="hero"><div class="wrap"><div class="inner">
   <h1>Every episode. Every mention. <span class="hl">One search bar.</span></h1>
   <p>Become smarter in way less than 5 minutes. We transcribed the entire Morning Brew Daily back catalogue so you can search it, track what they talk about, and skim the recaps.</p>
+  <form class="herosearch" id="heroForm">
+    <input id="hsq" placeholder="Try nvidia, tariffs, or a CEO's name...">
+    <button type="submit">Search</button>
+  </form>
 </div></div></section>
 
 <div class="wrap"><div class="tiles">
@@ -156,7 +170,7 @@
     <div class="eyebrow">What the Brew talks about</div>
     <h2 class="sec">The big board</h2>
     <p class="sec-sub">Most-mentioned companies, people, and topics across every transcribed episode. Click any bar to read the context.</p>
-    <div class="board" id="boardList"><div class="empty">Crunching the numbers...</div></div>
+    <div class="board" id="boardList"></div>
   </section>
 
   <section class="block" id="cadence">
@@ -227,6 +241,20 @@ const WATCH = ["nvidia","openai","apple","google","amazon","microsoft","meta","t
 const seriesFor = term => { const per = Object.fromEntries(MONTHS.map(m=>[m,0])); const post = IDX[term.toLowerCase()]||{};
   for (const [i,c] of Object.entries(post)) { const m = EP[i].date.slice(0,7); if (m in per) per[m]+=c; } return per; };
 const totalFor = term => Object.values(IDX[term.toLowerCase()]||{}).reduce((a,b)=>a+b,0);
+const sparkline = term => {
+  const vals = MONTHS.map(m => seriesFor(term)[m]); const w=66,h=22, max=Math.max(1,...vals);
+  if (vals.length < 2) return `<svg class="spark"></svg>`;
+  const pts = vals.map((v,i)=> `${(i/(vals.length-1))*w},${h-1-(v/max)*(h-4)}`).join(" ");
+  const last = vals.length-1, lx=w, ly=h-1-(vals[last]/max)*(h-4);
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="#1C7FF2" stroke-width="1.6" vector-effect="non-scaling-stroke"/><circle cx="${lx}" cy="${ly}" r="2" fill="#1C7FF2"/></svg>`;
+};
+const relatedTo = term => { const post = IDX[term.toLowerCase()]||{}; const eps = Object.keys(post).map(Number);
+  if (!eps.length) return [];
+  const tally = {}; WATCH.forEach(w => { if (w===term.toLowerCase()) return; const p = IDX[w]||{}; let c=0; eps.forEach(i=>{ if(p[i]) c+=p[i]; }); if (c>0) tally[w]=c; });
+  return Object.entries(tally).sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>x[0]); };
+function boardSkeleton(){ $("#boardList").innerHTML = Array.from({length:10}).map(()=>
+  `<div class="bar-row"><div class="term skel" style="height:14px;width:70%;justify-self:end"></div><div class="skel"></div><div></div><div></div></div>`).join(""); }
+boardSkeleton();
 
 Promise.all([
   fetch("data/episodes.json").then(r=>r.json()),
@@ -257,8 +285,8 @@ function renderBoard() {
   const max = ranked[0].n;
   box.innerHTML = "";
   ranked.forEach(({t,n}) => {
-    const row = document.createElement("div"); row.className = "bar-row";
-    row.innerHTML = `<div class="term">${t}</div><div class="bar-track"><div class="bar-fill" style="width:0"></div></div><div class="val">${fmt(n)}</div>`;
+    const row = document.createElement("div"); row.className = "bar-row"; row.title = `Chart ${t} over time`;
+    row.innerHTML = `<div class="term">${t}</div><div class="bar-track"><div class="bar-fill" style="width:0"></div></div>${sparkline(t)}<div class="val">${fmt(n)}</div>`;
     row.onclick = () => runSearch(t);
     box.appendChild(row);
     requestAnimationFrame(()=> row.querySelector(".bar-fill").style.width = Math.max(4, n/max*100)+"%");
@@ -324,6 +352,11 @@ let stimer;
 $("#sq").addEventListener("input", e => { clearTimeout(stimer); stimer = setTimeout(()=>doSearch(e.target.value), 180); });
 document.querySelectorAll("[data-s]").forEach(c => c.onclick = () => runSearch(c.dataset.s));
 function runSearch(q) { $("#sq").value = q; doSearch(q); document.getElementById("search").scrollIntoView({behavior:"smooth"}); }
+const heroForm = document.getElementById("heroForm");
+if (heroForm) heroForm.addEventListener("submit", e => { e.preventDefault(); const v = $("#hsq").value.trim(); if (v) runSearch(v); });
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) { e.preventDefault(); $("#sq").focus(); $("#sq").scrollIntoView({block:"center"}); }
+});
 function total(i,toks){ return toks.reduce((s,t)=> s + ((IDX[t]&&IDX[t][i])||0), 0); }
 function doSearch(q) {
   q = q.trim().toLowerCase(); const box = $("#sresults"); box.innerHTML = "";
@@ -334,7 +367,9 @@ function doSearch(q) {
     const ids = new Set(Object.keys(post).map(Number)); cand = cand===null ? ids : new Set([...cand].filter(x=>ids.has(x))); }
   const ids = [...(cand||new Set())].sort((a,b)=> total(b,toks)-total(a,toks));
   if (!ids.length) { box.innerHTML = `<div class="empty"><div class="big">&#129335;</div>Nobody's spilled about &ldquo;${esc(q)}&rdquo; yet.</div>`; return; }
-  box.innerHTML = `<p class="count">${ids.length} episode${ids.length>1?"s":""} mention &ldquo;${esc(q)}&rdquo; - tap one to read it in context.</p>`;
+  const rel = toks.length===1 ? relatedTo(toks[0]) : [];
+  const relHtml = rel.length ? `<div class="hint" style="margin-top:0">Often in the same episode: ${rel.map(r=>`<span class="chip" onclick="runSearch('${r}')">${r}</span>`).join("")}</div>` : "";
+  box.innerHTML = `<p class="count">${ids.length} episode${ids.length>1?"s":""} mention &ldquo;${esc(q)}&rdquo; - tap one to read it in context.</p>${relHtml}`;
   ids.slice(0,40).forEach(i => {
     const ep = EP[i]; const n = total(i,toks); const card = document.createElement("div"); card.className = "card click";
     card.innerHTML = `<div class="ep-title">${esc(ep.title)}</div><div class="date">${bigDate(ep.date)}<span class="badge">${n} mention${n>1?"s":""}</span></div><div class="snip muted">loading context...</div>`;
