@@ -1,0 +1,60 @@
+Marketers, say you invest in something that seems incredible like millions of views, but then don't see any revenue. That's not gonna make your CFO happy. Instead, invest in LinkedIn ads. They generate the highest ROAS of all major ad networks. Spend $250 on your first campaign on LinkedIn ads and get a $250 credit. Just go to LinkedIn.com/MBD. That's LinkedIn.com/MBD. Terms and conditions apply.
+Daily Show, I'm Neil Freiman. - And I'm Toby Howell. - Today, Nvidia is reeling after its CEO admitted to an affair with a Chinese spy. - Then, RIP to the Cybertruck. There are more memes about you than actual cars sold. It's Monday, November 9th. Let's ride. (upbeat music) - Good morning and happy Monday. The stock market is coming off a pretty brutal week, but there's one company that did not crumble, Krispy Kreme.
+after reporting its turnaround is gaining steam. The donut chain popped 31% in a single day on Thursday. Krispy Kreme's quest for global domination continues apace. It opened 98 new shops around the world so far this year, all franchises, and has cut its capital expenditures by almost 65%. At least for now, donuts won Ozempic Zero. - I do remember scrolling around the stock market on Thursday when everything was going to haywire and we were just looking for any oasis of green and we found it in Krispy Kreme.
+It's outperforming Nvidia over the past year. If you think about what industry's the most opposite to AI chips, it probably is a fried dough, but it's not just Krispy Kreme. Over the past six months, we've seen Cheesecake Factory go up 75%, Wingstop go up 28%, and Krispy Kreme up now 24%. Meanwhile, Nvidia is down 15%. So food is bringing better returns than chips. - Yeah, thank you, Neil. - And now a word from our sponsor, Runway. Neil, you know what's better than creative that performance.
+- World peace? - No, multiple pieces of creative that perform well. And with Runway, the company helping people bring their biggest creative ideas to life, you can get multiple variants from your top performing ads. - Runway ads makes new creative from scratch or variants from your best ads, publishes the ones you approve to meta, TikTok, and Google, and tells you which ones work so you know what to ship next. - It can automate everything from ad creation to buying. So whether you're solo or part of a team, you can produce content that's true to you.
+- Sign up for free at runway.com/morningbrew and get 25% off paid plans with the code morningbrew. Okay, what if I told you that 2026 would bring us another Coldplay style affairs scandal, but with the most enormous consequences you can imagine, like technological supremacy in the age of AI. Yesterday, Nvidia dropped in absolute bombshell. It said it was opening investigation into its CEO and co-founder Jensen Huang,
+after Huang admitted he had an extramarital affair with a woman who US intelligence has deemed to be a Chinese spy. So just to put a point on it, one of the most powerful and richest people on the planet who controls the technology many consider the key to the next era of global domination, an ally of the American president was having a fling with a Chinese secret agent. In a letter to the company, Huang admitted to his infidelity writing,
+Nvidia's board wrote, there are a ton of things to unpack here, but let's start with this. Who was this woman, this spy who targeted Jensen Huang? Her name is Alice Huang, no relation to Jensen, and she's an executive at a company called MegaSpeed based in Singapore. US intelligence knows MegaSpeed well.
+Yeah, Jensen Huang has always been in favor of
+giving chips to China, essentially. He's argued that restricting Nvidia in China actually undermines America's tech advantage, and that argument has merit on its own. Like there are distinct camps that say, yes, we should allow China to have these chips so we can assert our technological dominance there, but the fact that now you're continuing with the Chinese intelligence operative, that's going to make that argument much more toxic in Washington where it needs to be received. There are just so many question marks around the story, too.
+The memo was circulating almost a year ago. If intelligence agencies knew she was a spy last spring, why didn't they really do anything about it? Why is MegaSpeed still listed as a partner on Nvidia's website? Why is Nvidia leading this investigation into itself and not the government? These are all questions that are floating around the story as it develops over the past couple of days.
+As I mentioned, the top agencies knew about this for at least a year. Marco Ruby, the Secretary of State in the spring, circulated a memo to everyone who was important in the US government saying, "We kind of know that Jensen Huang is having an affair with a Chinese spy, yet these chip sales continued." It also exposes this dark constellation of shell companies set up by China to sell Nvidia's, not best chips, but second best chips that are approved conditionally.
+to China. We're learning that China still has access to Nvidia's chips, even though there is this export ban. MegaSpeed is just one of a number of companies that the New York Times has exposed as basically being nothing. They went through a bunch of these customers of Nvidia in Southeast Asia, literally went to their offices in Singapore, and there's just nothing there. They asked people around the office saying, "Hey, have you heard of this company? Have you heard of this company called Maginfra?" or there are a bunch of them.
+People are like, "No, I literally have no idea what you're talking about." What they are are Chinese shell companies set up by the Chinese government to buy Nvidia chips, ship them to Southeast Asia, and then rent them out to Chinese companies. We're learning a lot about how China has been circumventing these export bans to build its AI industry.
+We're also learning about how China has been circumventing these export bans to build its AI industry.
+on Air Force One, but just a little bit of a confusing position for the government to take as apparently he's been talking with a Chinese operative.
+We're
+trying to
+get
+a
+skip market research saying,
+This is a classic case, probably the most classic case of Elon Musk over-promising and under-delivering it. He called it Tesla's best product ever, but ultimately they just sold over one quarter of their initial sales goal. Then when you dig even deeper into the numbers, you find out that the sales numbers were a bit inflated because almost one of every five Cybertrucks that was registered, at least during Q4 of 2025, went to
+another Elon Musk company. Most of those went to SpaceX. He was basically just selling 20% of all Cybertrucks. He was just selling to himself, which just shows to show you how big of a flop this car was.
+The fact that it converted it into just over 70,000 sales, what was the big disconnect there? Why did that hype not actually translate? And the reason was is because the classic over-promise under-deliver thing, he said that the price was going to be under $40,000. The range would be over 500 miles. At one point, it was rumored to be a vehicle that could go on land and water. And yet what actually happened was it was way above the $40,000 entry price.
+For close to $100,000, the 500-mile range never actually came to fruition, and it just wasn't what was initially expected by customers. Maybe you can read into, "Did people actually want a truck that looked like this?" But more than that, it's just like they just want to buy something that they were promised and they did not get that at all. Yeah, I also think you can't divorce Elon Musk foray into politics that happened before President Trump got re-elected.
+New York Times put it, "The Cybertruck became a culture war on wheels." Even more than the other Teslas, the Cybertruck is so in your face, it's so obvious that this is a Tesla thing from Elon Musk. And for many people who disapproved of his foray into politics and the right-wing positions he was taking, it just became untenable. It just became so toxic. There was no way you were going to buy a Cybertruck, which is such a loud expression of support of Elon Musk, but also, in turn, MAGA in President Trump's policies.
+For that reason, I think, with all the technical reasons, too, and how expensive it was, but for like half or even more than half of the population, this was just a non-starter because they just disapproved of what Elon Musk had been doing. The jokes were great, though. People called it a dumpster, space-age doorstop, a fascist Toblerone bar, and a mechanical cockroach. Those were all names lobbed at it by critics.
+I won the pre-show game of knitting with a mean pearl stitch, so I'm up first, and my winner of the weekend is White Collar Jobs because AI isn't killing them just yet. The October jobs report showed a surprise increase in the very category that AI was supposed to be threatening. Professional and business services, a segment of the economy that includes lawyers, accountants, consultants, and other office workers, added 70,000 new roles, the biggest monthly gain in years, and the largest increase of any sector.
+Given the relentless fear that AI is replacing people who eat lunch at their desks and don't need a mouse for Excel, it was a welcome data point, but one that some economists were slightly skeptical of. Brian Bethune, an economist at Boston College, said the report could be a "head fake" caused by the midterm elections thanks to all the consultants and temporary workers' campaigns had to hire. Still, after a week that saw a blue tsunami followed by an AI bloodbath, it's hard to be upset at the economy adding 165,000 new people
+positions as a whole, way more than anyone expected.
+the economy.
+Still, low layoffs don't necessarily mean the healthiest of jobs market.
+Still, low layoffs don't necessarily mean the healthiest of jobs market.
+Still, low quits rate and low unemployment doesn't necessarily mean that it is the healthiest place for people who are looking for entry-level positions or to get out of their current roles.
+And then, you look at long-term unemployment.
+All right, we're going to take a quick break and come back with Neil's one of the weekend right after this.
+So, advisors out there, if you're looking to give your clients consistent results year in and year out, go see the record for yourself at vanguard.com/audio. That's vanguard.com/audio. Disclosure all investing is subject to risk, Vanguard Marketing Corporation distributor.
+That's because both my organic cotton ribbed crew neck and Toby's 100% organic cotton ribbed quarter zip sweater are from Quintz. They focus on high-quality staples made with premium materials. They help you give luxury quality pieces without the luxury price tag. Give the gift of quality this holiday season. Download the Quintz app for app-exclusive offers or head to quintz.com/brew. That's quintz.com/brew.
+This Black Friday, I'm looking out for my number one. Your wife? Nope, me. I got my self-advanced lab testing from function that comes with insights across the whole body. I'm trying to get back in three-hour marathon shape, so I want to be sure Casa del Toby is running at 100%. They can provide you access to over 160 lab test members can access each year. This Black Friday and Cyber Monday, the real deal is health.
+Join functionnow@functionhealth.com and get your first year of membership for $295, normally $365. And don't wait, this expires at midnight on Cyber Monday.
+[MUSIC PLAYING]
+[MUSIC PLAYING]
+[MUSIC PLAYING]
+[MUSIC PLAYING]
+[MUSIC PLAYING]
+[MUSIC PLAYING]
+[MUSIC PLAYING]
+[MUSIC PLAYING]
+[MUSIC PLAYING]
+[MUSIC PLAYING]
+[MUSIC PLAYING]
+[MUSIC PLAYING]
+[MUSIC PLAYING]
+[MUSIC PLAYING]
+[MUSIC PLAYING]
+[MUSIC PLAYING]
+[MUSIC PLAYING]
+[MUSIC PLAYING]
+[MUSIC PLAYING]
+Shop in the app, online, and in stores.

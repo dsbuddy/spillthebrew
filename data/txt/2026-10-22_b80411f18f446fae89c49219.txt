@@ -1,0 +1,61 @@
+Marketers, say you invest in something that seems incredible like millions of views, but then don't see any revenue. That's not gonna make your CFO happy. Instead, invest in LinkedIn ads. They generate the highest ROAS of all major ad networks. Spend $250 on your first campaign on LinkedIn ads and get a $250 credit. Just go to LinkedIn.com/MBD. That's LinkedIn.com/MBD. Terms and conditions apply.
+I'm Neal Freiman. And I'm Toby Howell. Today, Meta gets creative to keep Zuckerberg from leaving California. Then someone turn off the internet. Seems like everything was getting hacked yesterday. It's Thursday, October 22nd. Let's ride. The millennial renaissance is gathering pace. Yesterday, Disney+ and Hulu announced the return of Glee, eliciting gas throughout her office and from theater kids everywhere.
+The series, about a particularly dramatic choir at McKinley High School, originally ran from 2009 to 2015, but has found a second life online with clips of the show's infamous covers circulating widely. Lea Michelle will reportedly reprise her role as Rachel Berry and be joined by at least a couple other members of the original cast. Reaction to the reboot was mixed with some very excited we'll get some Chapel Roan covers, but others asking, "Who is this for?" I think our colleague Jen summed it up when she wrote in Slack,
+I was shocked, gobsmacked at how many Gleeks live among us at the brew. You asked, innocently enough- - They're sitting next to you right now, actually. - Yeah, for people's favorite Glee songs. You were just trying to pull the room and you got like 30 submitted to you in a span of five minutes from 10 different people. But Disney says that Glee still gets 4 million monthly listeners on Spotify. So it's clearly resonating to this day. Sue Sylvester, Halloween costumes are gonna be back with the vengeance.
+Another example of stuck culture though, First Girls is coming back. Now, Glee, what's the next show to be rebooted, Neil? - Give me more Monk episodes. Bring back the USA Friday Night Dramas. That was amazing. We used to watch that together as a family all the time. I love Monks and I would love to see Tony Shalhoub reprise that role. - That's a pretty good one. All right, now a word from our sponsor, Liberty Mutual. Neil, I think it might be a little psychic. - Okay, let's see where this goes. - So right now I can tell a lot of listeners are listening to this
+I'm not sure if that's proof of latent psychic capability, but sure, go on. - My newly awakened psychic powers also tell me their car insurance might not be going above and beyond to save them money. - That's true. Not everyone has Liberty Mutual insurance, kind of like how you don't have psychic powers. Liberty Mutual customizes your car and home insurance to save you money. - See, I knew you were gonna say that. - Okay, then what was I gonna say next? - Start your quote at libertymutual.com. That's libertymutual.com.
+Remember how researchers have been warning us about how good AI is getting at finding cybersecurity vulnerabilities? Well, the mother of all vulnerabilities has been unearthed putting 70% of the web at risk and setting up a high speed battle between hackers and security professionals straight out of Mission Impossible. Two critical security flaws were discovered in PHP, the programming language that powers huge swaths of the internet, including WordPress, Wikipedia, and countless other sites. The vulnerabilities, known as PHP to Shell,
+hackers remotely take control of sites without any authentication, which is bad. Amy Luttwak, a co-founder of Wizz, the cybersecurity company Googlebot for $32 billion, called it the most severe AI vulnerability that was ever found. Which brings me to the next part of this story. A security researcher actually uncovered the flaws weeks ago while using chat GPT to audit PHP source code. The vulnerability had existed for years, but was considered too complicated to practically exploit. AI showed that it wasn't.
+AI also leaked off a secret weeks long repair job where a small team worked to patch before word of the exploit got out. Then on Tuesday, the secret leaked and that set off a mad dash for websites to update their systems before attackers were able to reverse engineer the fix. Neil, we're no security engineers, but this story feels like the iceberg we've been warned about where AI finds a hole, humans scramble to fix it, all while AI helps hackers try and squeeze through the door before it closes. Everything was happening all at once yesterday.
+For the internet to be taken offline every day.
+We don't have this fix ready and we just released it. Then you just need to take it down. So we saw a bunch of sites go offline in Finland and the Netherlands. Other governments were saying you have, we might need to take this off. We need to see if our website is run by PHP. If it is, we need to take it down if we can't fix it. So it was just a huge race between the hackers and the defenders yesterday. Yeah. The NSA's cyber account said that if an immediate update is not feasible, take your system online. And then you got those announcements cascading down
+from the UK's national security center. Same thing for the EU, Singapore, Australia. Japan's prime minister, Sinead Takahashi, actually personally tweeted out a similar warning just showing how global this phenomenon was. And it did seem like the headlines were extremely dire at first, but then we were sort of reassured that actually a coalition led by OpenAI has been on this issue since August. But then it seems like the timeframe that played out here, which was you have the initial discovery, then you have months of work
+to patch it and then you have deployment that might not be viable for that much longer. Because I was reading the briefing by the information and Leo Schwartz wrote for months, OpenAI has been harping on what it calls the defenders window, the critical period of time when cybersecurity experts armed with AI models can identify and patch vulnerabilities before attackers exploit them first. Basically that window has been shrinking dramatically. And this was the first time that we saw it playing out across something that affects so much of the internet. That timeline is only going to shrink going forward.
+They kept it secret for so long for months. They were working on a patch behind closed doors, did not want this to leak out to the public. They were all ready to release the patch today, Thursday, October 22nd. But then the website Hacker News got their hands on this. It became public on Tuesday night. And so they had to release the patch a little bit early, which set off the mad scramble yesterday. It also shines a spotlight on what these quote unquote defenders like OpenAI, Google, Wizz, all these companies are doing.
+behind the scenes to use AI to find all these vulnerabilities in decades old software. This was found by an initiative by OpenAI called Patch the Planet. They have their top end model, GPT 5.6. So they released it to researchers saying go ham on all of the software that has ever been creative and find vulnerabilities so we can issue patches. And that's what exactly they found. This thing was from 2004. This is when these two vulnerabilities in PHP were created in the version of that software that was
+released in 2004. They didn't find it until something called GPT 5.6 was able to change your passwords. That's all we can do. Yeah, too much work. All right. Let's move on.
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+(upbeat music)
+Hosts were not happy. They started spiraling out on Facebook groups and Reddit forums. One said,
+and then things started to get a little nasty. They compared Airbnb to an abusive relationship. And then they started threatening retaliation. One host said that they would strip their kitchens down to the bare essentials. Another question whether they should increase their nightly rates to offset these cleaning costs. And one host called for a strike. Airbnb built its empire on our properties. It's time we reminded them who actually holds the power. This is the inherent tension that has always existed in Airbnb. Guests do not like being told that you have to complete chores.
+They call it pre-gaming the cleaners. It is a joke at this point where they're instructed to do all these things, strip the beds, whatever. But then hosts feel like they constantly get the short end of the stick as well. So right now it seems like they are pretty peeved about it. We'll see where it actually shakes out because Airbnb has to keep both sides of the marketplace happy.
+(upbeat music)

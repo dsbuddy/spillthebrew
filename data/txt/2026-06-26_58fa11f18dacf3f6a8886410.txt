@@ -1,0 +1,60 @@
+Marketers, say you invest in something that seems incredible like millions of views, but then don't see any revenue. That's not gonna make your CFO happy. Instead, invest in LinkedIn ads. They generate the highest ROAS of all major ad networks. Spend $250 on your first campaign on LinkedIn ads and get a $250 credit. Just go to LinkedIn.com/MBD. That's LinkedIn.com/MBD. Terms and conditions apply.
+Good morning, Brew Daily Show. I'm Neil Freiman. And I'm Toby Howell. Today, how Google may have saved lives in the Venezuela earthquake. Then Apple is raising prices and it's blaming AI. It's Friday, June 26th. Let's ride. The U.S. men's national team closed out their group stage campaign with a last-minute loss against Turkey last night.
+But no matter, after two previous victories, we're on to the round of 32, facing Bosnia and Herzegovina on Wednesday night. Pretty unfair. We have to play both of them, if you ask me. But as the other countries wrap up their group play today and tomorrow, I want to draw your attention to a bizarre situation unfolding on Saturday in Kansas City. There, Austria will play Algeria in a game nobody wants to win. Basically, through a quirk in the tournament, the team that wins this game will likely have to play the juggernaut Spain in the next
+round, while the loser will face a less formidable opponent. So we may be about to watch a World Cup game in which you are disincentivized to score could be thrilling television.
+Of an increasingly angry crowd, the match became known as the disgrace of he hon, which was the Spanish city where it occurred. And FIFA literally changed the rules after this. Forty four years later, Algeria and Australia are in Austria, excuse me, find themselves in a very similar situation. And I say Algeria because, ironically, Algeria was the team eliminated because of the disgrace of he hon in 1982. History doesn't repeat itself, but it certainly does. So they could get payback by losing, right?
+So then we might get a both teams trying to lose to each other, which would be not a disgrace, actually. All right. Now a word from our sponsor, ServiceNow. Neil, I feel like we're getting a lot of promises about AI taking over the work we hate doing. But lately, it feels like I'm doing more work rather than getting any help. You're not alone. And that's exactly why ServiceNow's AI specialists are different. They aren't a tool. Think of them as digital teammates who can actually do the work. They can resolve cases, process requests, close loops without generating
+extra work for you. When you can truly delegate to AI, you can get back to the work only you can do. The work that requires a person with ideas in judgment and, you know, a pulse. To put AI to work for people, visit ServiceNow.com. That's ServiceNow.com.
+(upbeat music)
+- Two powerful earthquakes rocked Venezuela Wednesday evening, killing at least 235 people, while many thousands more are feared dead. The twin cakes struck 39 seconds apart.
+The earthquakes were already the strongest state in the country in more than 100 years, and they could end up being the deadliest and costliest in Venezuela's history, according to the U.S. Geological Survey. President Trump, who ousted leader Nicholas Maduro at the start of the year, said the U.S. was, quote,
+After years of economic downturn, Venezuela will need all the resources it can get for recovery, and many other countries, including Colombia, Mexico, Chile, and Qatar, have pledged help. Rescue efforts are ongoing this morning amid the rubble of collapsed buildings focused in the northern coastal state of Laguira. This region is typically home to a population of 500,000, but was bursting with even more people when the quakes hit because it was a national holiday on Wednesday,
+and everyone was at the beach. Toby, lots of attention on rescue efforts now, but I want to focus on preparation, because Google played a surprising role before the earthquake struck. - Yeah, I did not know this, but billions of Android phones are actually a global earthquake detection network. Every Android phone contains an accelerometer. It's the same sensor that kind of measures the physical orientation of your phone. When that accelerometer detects shaking consistent with an earthquake, it sends the data and location to Google,
+and Google broadcasts that likely earthquake alert to phones. More than two billion Android devices worldwide has this feature built in, and users in Venezuela did receive warnings, sometimes seconds before the quake actually hit. They were posting screenshots on social media. In total, about four million people got notified, and again, seconds matter in a situation like this because it can get you enough time to move away from Windows to maybe stop driving or something like that. So it's just a fascinating
+aspect of the technology that most of us have in our pockets. It's actually a life-saving technology when it comes to earthquakes.
+(audience applauding)
+- Yeah, I think that's a good question.
+- Yeah, I think that's a good question.
+- Yeah, I think that's a good question.
+- But all eyes now turn to the rebuilding costs as you know, you try to clean up after this. Estimates from the US Geological Survey put economic losses between 10 and 100 billion for Venezuela. That high an estimate is roughly the size of Venezuela's entire economy. So there is going to be a long road ahead.
+Moving on, it is stock of the week, dog of the week time, the segment where we pick one stock that is overreacting to last night's USA game, and one stock that trusts Pachitino. I won the pre-show Timothy Chalamet look-alike contest, so I'm up first, and since I'm feeling a bit pessimistic after last night's result, I'm starting with our dog of the week, which is Apple. A week ago, we were warned that Apple was going to raise its prices since the company could no longer absorb soaring memory costs. Well, that day has come, and the increases are significant.
+Its cheapest computer, the MacBook Neo, jumped $100, the MacBook Air, $200, MacBook Pro, $300. Increases also hit the iPad, HomePod, and Apple TV. Tim Cook has called the memory shortages caused by AI a 100-year flood. I've never seen anything like it in any area over 40 years. Cook followed up. Parts of Apple's ecosystem did remain untouched. The iPhone did not get more expensive. Neither did the AirPods or Apple Watch. Seems like Apple made the deliberate decision
+at least for now, to protect its most popular products despite shortages affecting every part of its lineup. Still, the bottom line is, prices are going up, and it's not hard to point the finger at the AI build-out. The infrastructure boom is so big, with over $740 billion in spending committed by Big Tech this year, that it's pushing up prices across the economy. All these input pieces, memory, storage, servers, everything is so in demand that things are just going to get pricier. Neil, investors did not like seeing Apple capitulate here.
+shares fell more than 6%, setting the stock to its worst day in over a year.
+So for Apple to raise prices like this, I mean, it's up to 25%, too, is certainly an indication of where we are in what they're calling "ramageddon." It's not just Apple. Electronics prices are going up across the board because of what Elon Musk also chimed in and said, "I've never seen anything like this price increase." Analysts from Gartner say, "Estimate that this year, we're going to see hardware price increases ranging from about 10% to 20% laptops, PCs, and smartphones." I think this was very strategic, though.
+Obviously, the input prices forced Apple's hand here, but the fact that they made Tim Cook do it, he's an outgoing CEO. He did not want to lay the responsibility of that unpopular decision at incoming CEO, John Turnis. So he kind of got it out of the way, taking the fall, if you will. But then the other purpose that it served is that Apple is equipping their devices to be more AI-native going forward. They're putting more RAM into their iPhone to support their upgraded Siri.
+Rather than making those AI-enabled products seem pricier, they're kind of blaming it on Cook and then blaming it on the memory shortage. So consumers are sort of warmed up to the idea that the iPhone might get more expensive. You probably have a $2,000 foldable iPhone coming as well. So I think it was a very strategic move by Apple to do this right now outside of their normal product cycle so they can prep consumers for what's coming.
+It must be a record because there's a raging debate about whether AI will be inflationary or disinflationary among economists. Is AI's, this revolution going to raise prices or is it going to lower prices in the long term? At least in the short term, we're seeing evidence of AI inflation. All this data center build-out you mentioned $741 billion spent this year. They're all going after the same components, the same stuff that goes in your phone and your laptops also goes into a data center. And the fact that they're spending
+so much money on these components is raising prices, not just for data center stuff, but for the stuff that goes on our desks and in our pocket. And at least in the short term, it seems like the AI inflationary predictions are going to be true because we're expecting these companies through 2032 to spend $8 trillion on AI infrastructure, which is five times the market value of New York City property market. So this is just an insane amount of money going after a certain amount of components.
+Like there might be AI inflation going forward for these particular devices. Now in the long term, it's a bigger question because in history shows us that when you have a technical revolution, yet it's really expensive to build the infrastructure and that causes inflation in the short term. But over the long term, increased productivity means prices go down. Okay. My stock of the week is oil, which like Bilbo Baggins went there and back again. Yesterday, the international benchmark Brent crude erased all of its wartime gains, falling
+to below $73 a barrel for the first time since the war in Iran began in late February. Yes, usually stock of the week means price go up, but oil prices going down is unequivocally good news for the global economy, which was dealt the largest energy shock in decades when Iran closed the Strait of Hormuz, choking off 20% of the world's oil and natural gas supply. At their peak, oil prices shot up to $125 a barrel, causing all kinds of problems in East Asia and raising gas prices for American drivers because of higher fuel prices.
+resulting from the war, US inflation has reached a three year high, but the worst appears to be over with the US and Iran reaching a truce to stop the hostilities. The Strait of Hormuz is tentatively, shakily back open for business, drenching the world in much needed oil. On Wednesday, 78 tankers sailed through the Strait, representing 57% of traffic levels before the war. Toby, while it wasn't pleasant at all, it looks like the global economy was able to absorb this once in a generation energy shock without too much permanent scarring.
+How did they escape?
+The
+next
+one
+will come down as quickly as you want.
+We're going to take a quick break and come back with a story about Grand Theft Auto right after this.
+[MUSIC]
+[MUSIC]
+[MUSIC]
+[MUSIC]
+[MUSIC]
+[MUSIC]
+[MUSIC]
+[MUSIC]
+[MUSIC]
+[MUSIC]
+[MUSIC]
+[MUSIC]
+[MUSIC]
+[MUSIC]
+[MUSIC]
+[MUSIC]
+[MUSIC]
+[MUSIC]
+[MUSIC]
+[MUSIC]
+[MUSIC]
+[MUSIC]
+[MUSIC]
